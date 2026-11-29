@@ -10,15 +10,16 @@ namespace TenUp\AutoshareForTwitter\REST;
 
 use WP_REST_Response;
 use WP_REST_Server;
+
+use function TenUp\AutoshareForTwitter\Core\Post_Meta\get_tweet_status_message;
+use function TenUp\AutoshareForTwitter\Core\Post_Meta\save_autoshare_for_twitter_meta_data;
+use function TenUp\AutoshareForTwitter\Utils\get_autoshare_for_twitter_meta;
+
 use const TenUp\AutoshareForTwitter\Core\Post_Meta\TWEET_BODY_KEY;
 use const TenUp\AutoshareForTwitter\Core\Post_Meta\ENABLE_AUTOSHARE_FOR_TWITTER_KEY;
 use const TenUp\AutoshareForTwitter\Core\Post_Meta\TWEET_ALLOW_IMAGE;
 use const TenUp\AutoshareForTwitter\Core\Post_Meta\TWEET_ACCOUNTS_KEY;
 use const TenUp\AutoshareForTwitter\Core\POST_TYPE_SUPPORT_FEATURE;
-
-use function TenUp\AutoshareForTwitter\Core\Post_Meta\get_tweet_status_message;
-use function TenUp\AutoshareForTwitter\Core\Post_Meta\save_autoshare_for_twitter_meta_data;
-use function TenUp\AutoshareForTwitter\Utils\get_autoshare_for_twitter_meta;
 
 /**
  * The namespace for plugin REST endpoints.
@@ -96,7 +97,7 @@ function register_post_autoshare_for_twitter_meta_rest_route() {
 					'description'       => __( 'Tweet enabled Twitter accounts.', 'autoshare-for-twitter' ),
 					'required'          => true,
 					'type'              => 'array',
-					'sanitize_callback' => function( $value ) {
+					'sanitize_callback' => function ( $value ) {
 						if ( is_array( $value ) ) {
 							return array_map( 'sanitize_text_field', $value );
 						}
@@ -172,7 +173,7 @@ function register_tweet_status_rest_field() {
 		get_post_types_by_support( POST_TYPE_SUPPORT_FEATURE ),
 		'autoshare_for_twitter_status',
 		[
-			'get_callback' => function( $data ) {
+			'get_callback' => function ( $data ) {
 				return get_tweet_status_message( $data['id'] );
 			},
 			'schema'       => [

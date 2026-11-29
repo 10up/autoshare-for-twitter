@@ -7,10 +7,10 @@
 
 namespace TenUp\AutoshareForTwitter\Core\Publish_Tweet;
 
-use TenUp\AutoshareForTwitter\Utils as Utils;
-use TenUp\AutoshareForTwitter\Core\Twitter_API as Twitter_API;
+use TenUp\AutoshareForTwitter\Utils;
+use TenUp\AutoshareForTwitter\Core\Twitter_API;
 
-use const \TenUp\AutoshareForTwitter\Core\Post_Meta\TWEET_ALLOW_IMAGE;
+use const TenUp\AutoshareForTwitter\Core\Post_Meta\TWEET_ALLOW_IMAGE;
 
 /**
  * Publish tweets to twitter.
@@ -140,7 +140,7 @@ class Publish_Tweet {
 		}
 
 		// Sort the image sizes in order of total width + height, descending.
-		$sort_sizes = function( $size_1, $size_2 ) {
+		$sort_sizes = function ( $size_1, $size_2 ) {
 			$size_1_total = $size_1['width'] + $size_1['height'];
 			$size_2_total = $size_2['width'] + $size_2['height'];
 			if ( $size_1_total === $size_2_total ) {

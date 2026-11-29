@@ -7,9 +7,9 @@
 
 namespace TenUp\AutoshareForTwitter\Core;
 
-use TenUp\AutoshareForTwitter\Utils as Utils;
-use Abraham\TwitterOAuth\TwitterOAuth as TwitterOAuth;
-use TenUp\AutoshareForTwitter\Core\Twitter_Accounts as Twitter_Accounts;
+use TenUp\AutoshareForTwitter\Utils;
+use Abraham\TwitterOAuth\TwitterOAuth;
+use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
 
 /**
  * Publish tweets to twitter.

@@ -8,7 +8,7 @@
 namespace TenUp\AutoshareForTwitter\Core\Admin;
 
 use TenUp\AutoshareForTwitter\Utils;
-use TenUp\AutoshareForTwitter\List_Table\Twitter_Accounts_List_Table as Twitter_Accounts_List_Table;
+use TenUp\AutoshareForTwitter\List_Table\Twitter_Accounts_List_Table;
 
 const AT_GROUP    = 'autoshare-for-twitter';
 const AT_SETTINGS = 'autoshare-for-twitter';
@@ -299,7 +299,7 @@ function checkbox_field_cb( $args ) {
  *
  * @return void
  */
-function twitter_accounts_field_cb( $args ) {
+function twitter_accounts_field_cb( $args ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Settings API callback signature.
 	$list_table = new Twitter_Accounts_List_Table();
 	$list_table->prepare_items();
 	$list_table->display();

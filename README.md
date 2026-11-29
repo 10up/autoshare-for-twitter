@@ -38,7 +38,7 @@ Most users will now require paid API access via the [X Developer Console](https:
 
 ## Requirements
 
-- PHP 7.4+
+- PHP 8.2+
 - [WordPress](http://wordpress.org) 6.9+
 
 ## Installation
