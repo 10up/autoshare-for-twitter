@@ -7,8 +7,8 @@
 
 namespace TenUp\AutoshareForTwitter\Core;
 
-use TenUp\AutoshareForTwitter\Utils as Utils;
-use TenUp\AutoshareForTwitter\Core\Twitter_API as Twitter_API;
+use TenUp\AutoshareForTwitter\Utils;
+use TenUp\AutoshareForTwitter\Core\Twitter_API;
 
 /**
  * Twitter_Accounts Class
@@ -297,7 +297,7 @@ class Twitter_Accounts {
 		// Remove sensitive data.
 		if ( $info_only && ! empty( $accounts ) ) {
 			$accounts = array_map(
-				function( $account ) {
+				function ( $account ) {
 					unset( $account['oauth_token'] );
 					unset( $account['oauth_token_secret'] );
 					return $account;
@@ -324,5 +324,4 @@ class Twitter_Accounts {
 
 		return array();
 	}
-
 }

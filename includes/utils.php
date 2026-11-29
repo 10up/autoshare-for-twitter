@@ -307,7 +307,6 @@ function already_published( $post_id ) {
 	if ( ! empty( $twitter_status ) ) {
 		return ( 'published' === $twitter_status['status'] ) ? true : false;
 	}
-
 }
 
 /**

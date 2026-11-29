@@ -4,7 +4,7 @@
  * Description:       Automatically shares the post title or custom message and a link to the post to X/Twitter.
  * Disclaimer:        TWITTER, TWEET, RETWEET and the Twitter logo are trademarks of Twitter, Inc. or its affiliates.
  * Version:           2.3.4
- * Requires PHP:      7.4
+ * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com
  * License:           GPL-2.0-or-later
@@ -33,7 +33,7 @@ define( 'AUTOSHARE_FOR_TWITTER_URL_LENGTH', 23 );
  * @return string Minimum version required.
  */
 function minimum_php_requirement() {
-	return '7.4';
+	return '8.2';
 }
 
 /**

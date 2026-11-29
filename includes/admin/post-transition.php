@@ -10,8 +10,8 @@ namespace TenUp\AutoshareForTwitter\Core\Post_Transition;
 use TenUp\AutoshareForTwitter\Core\Publish_Tweet\Publish_Tweet;
 use TenUp\AutoshareForTwitter\Core\AST_Staging\AST_Staging;
 use TenUp\AutoshareForTwitter\Core\Post_Meta as Meta;
-use TenUp\AutoshareForTwitter\Core\Twitter_Accounts as Twitter_Accounts;
-use TenUp\AutoshareForTwitter\Utils as Utils;
+use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
+use TenUp\AutoshareForTwitter\Utils;
 
 use function TenUp\AutoshareForTwitter\Core\Post_Meta\get_tweet_status_message;
 use function TenUp\AutoshareForTwitter\Utils\update_autoshare_for_twitter_meta;
@@ -77,7 +77,7 @@ function maybe_publish_tweet( $new_status, $old_status, $post ) {
 	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
 		add_action(
 			sprintf( 'rest_after_insert_%s', $post->post_type ),
-			function( $post ) {
+			function ( $post ) {
 				publish_tweet( $post->ID );
 			}
 		);
