@@ -14,23 +14,23 @@
 		}
 	],
 	"require-dev": {
-		"wp-coding-standards/wpcs": "^2.2",
-		"dealerdirect/phpcodesniffer-composer-installer": "^0.7",
-		"10up/phpcs-composer": "dev-master",
+		"wp-coding-standards/wpcs": "^3.4",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"10up/phpcs-composer": "^3.0",
 		"phpunit/phpunit": "^9.6",
 		"yoast/phpunit-polyfills": "^4.0",
 		"wp-phpunit/wp-phpunit": "^7.1"
 	},
 	"scripts": {
 		"phpcs": "vendor/bin/phpcs autoshare-for-twitter.php includes/ --extensions=php -s",
-		"phpcs:compat": "vendor/bin/phpcs autoshare-for-twitter.php includes/ --standard=PHPCompatibilityWP --extensions=php --runtime-set testVersion 7.4-",
+		"phpcs:compat": "vendor/bin/phpcs autoshare-for-twitter.php includes/ --standard=PHPCompatibilityWP --extensions=php --runtime-set testVersion 8.2-",
 		"lint-fix": "./vendor/bin/phpcbf --extensions=php ."
 	},
 	"minimum-stability": "dev",
 	"prefer-stable": true,
 	"config": {
 		"platform": {
-			"php": "7.4"
+			"php": "8.2"
 		},
 		"autoloader-suffix": "10upAutoshareForTwitterV234",
 		"allow-plugins": {
