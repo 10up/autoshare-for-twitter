@@ -38,6 +38,6 @@
 		}
 	},
 	"require": {
-		"abraham/twitteroauth": "4.0.1"
+		"abraham/twitteroauth": "^8.1"
 	}
 }
