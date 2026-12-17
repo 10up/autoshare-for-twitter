@@ -1,7 +1,7 @@
 === Autopost for X (formerly Autoshare for Twitter) ===
 Contributors:      10up, johnwatkins0, adamsilverstein, scottlee, dinhtungdu, jeffpaul, dharm1025
 Tags:              twitter, tweet, share, social media, posse
-Requires at least: 6.9
+Requires at least: 7.0
 Tested up to:      7.2
 Requires PHP:      8.2
 Stable tag:        2.3.4
