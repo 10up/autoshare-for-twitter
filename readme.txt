@@ -3,7 +3,6 @@ Contributors:      10up, johnwatkins0, adamsilverstein, scottlee, dinhtungdu, je
 Tags:              twitter, tweet, share, social media, posse
 Requires at least: 7.0
 Tested up to:      7.2
-Requires PHP:      8.2
 Stable tag:        2.3.4
 License:           GPL-2.0-or-later
 License URI:       https://spdx.org/licenses/GPL-2.0-or-later.html
@@ -125,7 +124,7 @@ Please report security bugs found in the source code of the Autoshare for Twitte
 
 **Note that this version bumps the WordPress minimum supported version from 6.8 to 6.9.**
 
-**Added** 
+**Added**
 
 - Notice to readme files regarding X's removal of free API access (props [@peterwilsoncc](https://github.com/peterwilsoncc), [@dkotter](https://github.com/dkotter), [@jeffpaul](https://github.com/jeffpaul) via [#426](https://github.com/10up/autoshare-for-twitter/pull/426)).
 
