@@ -8,7 +8,7 @@
 
 namespace TenUp\AutoshareForTwitter\Admin\Assets;
 
-use TenUp\AutoshareForTwitter\Core\Twitter_Accounts as Twitter_Accounts;
+use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
 
 use function TenUp\AutoshareForTwitter\Utils\get_autoshare_for_twitter_meta;
 use function TenUp\AutoshareForTwitter\Utils\opted_into_autoshare_for_twitter;

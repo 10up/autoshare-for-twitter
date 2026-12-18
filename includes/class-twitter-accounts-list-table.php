@@ -7,7 +7,7 @@
 
 namespace TenUp\AutoshareForTwitter\List_Table;
 
-use TenUp\AutoshareForTwitter\Core\Twitter_Accounts as Twitter_Accounts;
+use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
 
 if ( ! class_exists( '\\WP_List_Table' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';

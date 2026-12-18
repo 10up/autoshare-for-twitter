@@ -124,7 +124,7 @@ Please report security bugs found in the source code of the Autoshare for Twitte
 
 **Note that this version bumps the WordPress minimum supported version from 6.8 to 6.9.**
 
-**Added** 
+**Added**
 
 - Notice to readme files regarding X's removal of free API access (props [@peterwilsoncc](https://github.com/peterwilsoncc), [@dkotter](https://github.com/dkotter), [@jeffpaul](https://github.com/jeffpaul) via [#426](https://github.com/10up/autoshare-for-twitter/pull/426)).
 

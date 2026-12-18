@@ -7,9 +7,9 @@
 
 namespace TenUp\AutoshareForTwitter\Core;
 
-use TenUp\AutoshareForTwitter\Utils as Utils;
-use Abraham\TwitterOAuth\TwitterOAuth as TwitterOAuth;
-use TenUp\AutoshareForTwitter\Core\Twitter_Accounts as Twitter_Accounts;
+use TenUp\AutoshareForTwitter\Utils;
+use Abraham\TwitterOAuth\TwitterOAuth;
+use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
 
 /**
  * Publish tweets to twitter.
@@ -194,7 +194,7 @@ class Twitter_API {
 		$response = $this->client->post(
 			'tweets',
 			$update_data,
-			true
+			array( 'jsonPayload' => true )
 		);
 
 		// Twitter API V2 wraps response in data.
@@ -209,12 +209,18 @@ class Twitter_API {
 	 * Upload media to Twitter.
 	 *
 	 * @param string $image The path to the image file.
-	 * @return object
+	 * @return object|null The API response, or null if the file cannot be read.
 	 */
 	public function upload_media( $image ) {
 		$this->client->setTimeouts( 10, 60 );
 		$this->client->setApiVersion( '1.1' );
-		return $this->client->upload( 'media/upload', array( 'media' => $image ) );
+
+		try {
+			return $this->client->upload( 'media/upload', array( 'media' => $image ) );
+		} catch ( \InvalidArgumentException $e ) {
+			// TwitterOAuth throws when the file is missing, unreadable or a symlink. Post without the image.
+			return null;
+		}
 	}
 
 	/**

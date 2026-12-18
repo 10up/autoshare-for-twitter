@@ -10,8 +10,8 @@ namespace TenUp\AutoshareForTwitter\Core;
 use TenUp\AutoshareForTwitter\Utils;
 use TenUp\AutoshareForTwitter\Core\AST_Staging\AST_Staging;
 use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
-use const TenUp\AutoshareForTwitter\Core\Post_Meta\TWITTER_STATUS_KEY;
 use function TenUp\AutoshareForTwitter\Utils\autoshare_enabled;
+use const TenUp\AutoshareForTwitter\Core\Post_Meta\TWITTER_STATUS_KEY;
 
 const POST_TYPE_SUPPORT_FEATURE = 'autoshare-for-twitter';
 
