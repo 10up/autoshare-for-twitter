@@ -9,3 +9,5 @@ vendor
 tests/.phpunit.result.cache
 /release
 .wp-env.test.override.json
+/tests/_output/*
+!/tests/_output/.gitkeep

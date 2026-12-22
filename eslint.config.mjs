@@ -10,26 +10,26 @@ import defaultConfig from '@wordpress/scripts/config/eslint.config.cjs';
 export default [
 	{
 		ignores: [
-			'assets/**',
+			'artifacts/**',
 			'dist/**',
 			'node_modules/**',
+			'release/**',
 			'vendor/**',
-			'tests/**',
 		],
 	},
 	...defaultConfig,
 	{
+		files: [ 'assets/js/**/*.js', 'src/js/**/*.js' ],
 		languageOptions: {
 			globals: {
 				adminAutoshareForTwitter: 'readonly',
+				ajaxurl: 'readonly',
 				jQuery: 'readonly',
 				wp: 'readonly',
-				FormData: 'readonly',
-				fetch: 'readonly',
-				ajaxurl: 'readonly',
 			},
 		},
 		settings: {
+			// Provided by WordPress at runtime (webpack externals), not installed.
 			'import/core-modules': [
 				'@wordpress/api-fetch',
 				'@wordpress/components',
@@ -41,6 +41,7 @@ export default [
 				'@wordpress/i18n',
 				'@wordpress/plugins',
 				'@wordpress/primitives',
+				'lodash',
 			],
 		},
 	},
