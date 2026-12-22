@@ -50,14 +50,14 @@ function enqueue_shared_assets() {
 	wp_enqueue_style(
 		'admin_autoshare_for_twitter',
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/css/admin-autoshare-for-twitter.css',
-		[],
+		array(),
 		AUTOSHARE_FOR_TWITTER_VERSION
 	);
 
 	wp_enqueue_script(
 		'admin_autoshare_for_twitter',
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/js/admin-autoshare-for-twitter.js',
-		[ 'jquery' ],
+		array( 'jquery' ),
 		AUTOSHARE_FOR_TWITTER_VERSION,
 		true
 	);
@@ -78,14 +78,14 @@ function enqueue_settings_assets() {
 	wp_enqueue_style(
 		'admin_autoshare_for_twitter_settings',
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/css/admin-autoshare-for-twitter-settings.css',
-		[],
+		array(),
 		AUTOSHARE_FOR_TWITTER_VERSION
 	);
 
 	wp_enqueue_script(
 		'admin_autoshare_for_twitter_settings',
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/js/admin-autoshare-for-twitter-settings.js',
-		[],
+		array(),
 		AUTOSHARE_FOR_TWITTER_VERSION,
 		true
 	);
@@ -98,7 +98,7 @@ function enqueue_settings_assets() {
  * @param string $hook The current admin page.
  */
 function maybe_enqueue_classic_editor_assets( $hook ) {
-	if ( ! in_array( $hook, [ 'post-new.php', 'post.php' ], true ) ) {
+	if ( ! in_array( $hook, array( 'post-new.php', 'post.php' ), true ) ) {
 		return;
 	}
 
@@ -115,7 +115,7 @@ function maybe_enqueue_classic_editor_assets( $hook ) {
 	wp_enqueue_script(
 		$handle,
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/js/admin-autoshare-for-twitter-classic-editor.js',
-		[ 'jquery', 'wp-api-fetch' ],
+		array( 'jquery', 'wp-api-fetch' ),
 		AUTOSHARE_FOR_TWITTER_VERSION,
 		true
 	);
@@ -190,7 +190,7 @@ function localize_data( $handle = SCRIPT_HANDLE ) {
 	$tweet_accounts = get_tweet_accounts( $post_id );
 	$tweet_body     = trim( get_autoshare_for_twitter_meta( $post_id, TWEET_BODY_KEY ) );
 
-	$localization = [
+	$localization = array(
 		'enabled'            => autoshare_enabled( $post_id ),
 		'enableAutoshareKey' => ENABLE_AUTOSHARE_FOR_TWITTER_KEY,
 		'errorText'          => __( 'Error', 'autoshare-for-twitter' ),
@@ -207,10 +207,10 @@ function localize_data( $handle = SCRIPT_HANDLE ) {
 		'connectAccountUrl'  => admin_url( 'options-general.php?page=autoshare-for-twitter' ),
 		'tweetAccounts'      => $tweet_accounts,
 		'tweetAccountsKey'   => TWEET_ACCOUNTS_KEY,
-		'connectedAccounts'  => $accounts ?? [],
+		'connectedAccounts'  => $accounts ?? array(),
 		'isLocalSite'        => is_local(),
 		'twitterURLLength'   => AUTOSHARE_FOR_TWITTER_URL_LENGTH,
-	];
+	);
 
 	wp_localize_script( $handle, 'adminAutoshareForTwitter', $localization );
 }

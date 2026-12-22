@@ -117,10 +117,10 @@ function get_autoshare_post_form_data() {
  */
 function sanitize_autoshare_for_twitter_meta_data( $data ) {
 	if ( empty( $data ) || ! is_array( $data ) ) {
-		return [];
+		return array();
 	}
 
-	$filtered_data = [];
+	$filtered_data = array();
 	foreach ( $data as $key => $value ) {
 		switch ( $key ) {
 			case TWEET_ALLOW_IMAGE:
@@ -133,7 +133,7 @@ function sanitize_autoshare_for_twitter_meta_data( $data ) {
 				break;
 
 			case TWEET_ACCOUNTS_KEY:
-				$filtered_data[ $key ] = is_array( $value ) ? array_map( 'sanitize_text_field', $value ) : [];
+				$filtered_data[ $key ] = is_array( $value ) ? array_map( 'sanitize_text_field', $value ) : array();
 				break;
 		}
 	}
@@ -150,7 +150,7 @@ function sanitize_autoshare_for_twitter_meta_data( $data ) {
  */
 function save_autoshare_for_twitter_meta_data( $post_id, $data ) {
 	if ( ! is_array( $data ) ) {
-		$data = [];
+		$data = array();
 	}
 
 	// If the enable key is not set, set it to the default setting value.
@@ -339,7 +339,7 @@ function get_tweet_status_message( $post ) {
 	$response_array = array();
 
 	if ( empty( $post ) ) {
-		return [ 'message' => $response_array ];
+		return array( 'message' => $response_array );
 	}
 
 	$tweet_metas = Utils\get_autoshare_for_twitter_meta( $post->ID, TWITTER_STATUS_KEY );
@@ -371,43 +371,43 @@ function get_tweet_status_message( $post ) {
 				$date        = Utils\date_from_twitter( $tweet_meta['created_at'] );
 				$twitter_url = Utils\link_from_twitter( $tweet_meta );
 
-				$response_array[] = [
+				$response_array[] = array(
 					// Translators: Placeholder is a date.
 					'message' => sprintf( __( 'Posted to X/Twitter on %s', 'autoshare-for-twitter' ), $date ),
 					'url'     => $twitter_url,
 					'status'  => $status,
 					'handle'  => $twitter_handle,
-				];
+				);
 
 				break;
 
 			case 'error':
-				$response_array[] = [
+				$response_array[] = array(
 					'message' => __( 'Failed to post to X/Twitter; ', 'autoshare-for-twitter' ) . $tweet_meta['message'],
 					'status'  => $status,
 					'handle'  => $twitter_handle,
-				];
+				);
 
 				break;
 
 			case 'unknown':
-				$response_array[] = [
+				$response_array[] = array(
 					'message' => $tweet_meta['message'],
 					'status'  => $status,
 					'handle'  => $twitter_handle,
-				];
+				);
 
 				break;
 
 			default:
-				$response_array[] = [
+				$response_array[] = array(
 					'message' => __( 'This post has not been posted to X/Twitter.', 'autoshare-for-twitter' ),
 					'status'  => $status,
-				];
+				);
 		}
 	}
 
-	return [ 'message' => $response_array ];
+	return array( 'message' => $response_array );
 }
 
 /**
@@ -447,7 +447,6 @@ function get_tweet_status_logs( $post ) {
 		}
 
 		switch ( $status ) {
-
 			case 'published':
 				$output = markup_published( $twitter_meta );
 				break;

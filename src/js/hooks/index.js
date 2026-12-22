@@ -2,7 +2,7 @@ import { useSelect, useDispatch, dispatch } from '@wordpress/data';
 import { useEffect, useCallback } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
-// eslint-disable-next-line import/no-extraneous-dependencies
+
 import { debounce } from 'lodash';
 
 const {

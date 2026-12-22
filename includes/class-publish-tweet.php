@@ -55,7 +55,7 @@ class Publish_Tweet {
 			$media_id = $this->get_upload_data_media_id( $post );
 			if ( $media_id ) {
 				$update_data['media'] = array(
-					'media_ids' => [ (string) $media_id ],
+					'media_ids' => array( (string) $media_id ),
 				);
 			}
 		}
@@ -203,7 +203,7 @@ class Publish_Tweet {
 
 		$file = $this->get_largest_acceptable_image(
 			get_attached_file( $attachment_id ),
-			isset( $metadata['sizes'] ) ? $metadata['sizes'] : []
+			isset( $metadata['sizes'] ) ? $metadata['sizes'] : array()
 		);
 		if ( ! $file ) {
 			return null;

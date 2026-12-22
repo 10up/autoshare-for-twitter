@@ -137,7 +137,7 @@ function publish_tweet( $post_id, $force = false ) {
 		$failed = false;
 		// Loop through each Tweet enabled Twitter accounts and publish the tweet.
 		foreach ( $twitter_accounts as $account_id ) {
-			$account  = $connected_accounts[ $account_id ] ?? [];
+			$account  = $connected_accounts[ $account_id ] ?? array();
 			$username = $account['username'] ?? '';
 
 			try {
@@ -211,7 +211,7 @@ function retweet() {
 
 	// Send status logs markup for classic editor.
 	if ( isset( $_POST['is_classic'] ) && ! empty( $_POST['is_classic'] ) ) {
-		$message = [ 'message' => get_tweet_status_logs( $post_id ) ];
+		$message = array( 'message' => get_tweet_status_logs( $post_id ) );
 	} else {
 		$message = get_tweet_status_message( $post_id );
 	}
@@ -239,7 +239,6 @@ function validate_response( $response ) {
 			'id'         => $response->id,
 			'created_at' => gmdate( 'c' ), // Twitter API v2 doesn't return created_at.
 		);
-
 	} else {
 		$errors = $response->errors;
 		if ( empty( $response->errors ) && ! empty( $response->detail ) ) {

@@ -328,7 +328,6 @@ function display_rate_monitor_dashboard_widget() {
 	$users_rate_limits_markup = '';
 
 	foreach ( $accounts as $account ) {
-
 		$account_markup = '';
 
 		if ( ! empty( $account['rate_limits'] ) ) {
@@ -407,7 +406,6 @@ function parse_last_headers( $last_headers, $map ) {
 	$parsed = array();
 
 	foreach ( $map as $key => $header ) {
-
 		if ( ! isset( $last_headers[ $header ] ) ) {
 			continue;
 		}

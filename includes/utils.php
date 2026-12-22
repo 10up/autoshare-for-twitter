@@ -134,7 +134,7 @@ function tweet_image_allowed( $post_id ) {
  * @return array
  */
 function get_tweet_accounts( $post_id ) {
-	$tweet_accounts = [];
+	$tweet_accounts = array();
 	if ( has_autoshare_for_twitter_meta( $post_id, TWEET_ACCOUNTS_KEY ) ) {
 		$tweet_accounts = get_autoshare_for_twitter_meta( $post_id, TWEET_ACCOUNTS_KEY );
 	} else {
@@ -143,7 +143,7 @@ function get_tweet_accounts( $post_id ) {
 	}
 
 	if ( ! is_array( $tweet_accounts ) ) {
-		$tweet_accounts = [];
+		$tweet_accounts = array();
 	}
 
 	/**
@@ -164,20 +164,20 @@ function get_tweet_accounts( $post_id ) {
  * @return mixed
  */
 function get_autoshare_for_twitter_settings( $key = '' ) {
-	$defaults = [
+	$defaults = array(
 		'enable_for'         => 'selected',
 		'post_types'         => get_post_types_supported_by_default(),
 		'enable_default'     => 1,
 		'enable_upload'      => 1,
 		'api_key'            => '',
 		'api_secret'         => '',
-		'autoshare_accounts' => [],
-	];
+		'autoshare_accounts' => array(),
+	);
 
 	$settings = get_option( AT_SETTINGS );
 
 	if ( empty( $settings ) ) {
-		$settings = [];
+		$settings = array();
 	}
 
 	$settings = wp_parse_args( $settings, $defaults );
@@ -199,10 +199,10 @@ function get_autoshare_for_twitter_settings( $key = '' ) {
  * @return bool
  */
 function is_twitter_configured() {
-	$defaults = [
+	$defaults = array(
 		'api_key'    => '',
 		'api_secret' => '',
-	];
+	);
 
 	$settings    = get_autoshare_for_twitter_settings();
 	$credentials = array_intersect_key( $settings, $defaults );
@@ -357,11 +357,11 @@ function get_available_post_types() {
  * @return array
  */
 function get_available_post_types_data() {
-	$output     = [];
+	$output     = array();
 	$post_types = get_post_types(
-		[
+		array(
 			'public' => true,
-		],
+		),
 		'object'
 	);
 
@@ -387,7 +387,7 @@ function get_post_types_supported_by_default() {
 	 *
 	 * @since 1.0.0
 	 */
-	return (array) apply_filters( 'autoshare_for_twitter_default_post_types', [ 'post', 'page' ] );
+	return (array) apply_filters( 'autoshare_for_twitter_default_post_types', array( 'post', 'page' ) );
 }
 
 /**
@@ -397,7 +397,7 @@ function get_post_types_supported_by_default() {
  */
 function get_hardcoded_supported_post_types() {
 	if ( 'all' === get_autoshare_for_twitter_settings( 'enable_for' ) ) {
-		return [];
+		return array();
 	}
 
 	$available_post_types = get_available_post_types();
@@ -457,7 +457,7 @@ function get_default_autoshare_accounts() {
  * @return bool
  */
 function is_local() {
-	$is_local_env = in_array( wp_get_environment_type(), [ 'local', 'development' ], true );
+	$is_local_env = in_array( wp_get_environment_type(), array( 'local', 'development' ), true );
 	$is_local_url = strpos( home_url(), '.test' ) || strpos( home_url(), '.local' );
 	$is_local     = $is_local_env || $is_local_url;
 

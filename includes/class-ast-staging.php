@@ -32,7 +32,6 @@ class AST_Staging {
 	 */
 	public static function handle_site_change_notice_actions() {
 		if ( ! self::is_production_site() && current_user_can( 'manage_options' ) ) {
-
 			if (
 				! empty( $_GET['_astnonce'] ) &&
 				wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_astnonce'] ) ), 'ast_duplicate_site' ) &&

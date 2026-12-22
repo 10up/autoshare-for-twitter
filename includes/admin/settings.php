@@ -88,15 +88,15 @@ function register_settings() {
 		__NAMESPACE__ . '\radio_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name'    => 'enable_for',
-			'choices' => [
+			'choices' => array(
 				'all'      => __( 'All content types', 'autoshare-for-twitter' ),
 				'selected' => __( 'Selected content types only', 'autoshare-for-twitter' ),
-			],
+			),
 			'default' => 'selected',
 			'class'   => 'enable-for',
-		]
+		)
 	);
 
 	add_settings_field(
@@ -105,13 +105,13 @@ function register_settings() {
 		__NAMESPACE__ . '\checkbox_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name'     => 'post_types',
 			'choices'  => Utils\get_available_post_types_data(),
 			'default'  => Utils\get_post_types_supported_by_default(),
 			'disabled' => Utils\get_hardcoded_supported_post_types(),
 			'class'    => 'all' === Utils\get_autoshare_for_twitter_settings( 'enable_for' ) ? 'post-types hidden' : 'post-types',
-		]
+		)
 	);
 
 	add_settings_field(
@@ -120,11 +120,11 @@ function register_settings() {
 		__NAMESPACE__ . '\checkbox_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name'    => 'enable_default',
 			'choices' => __( 'Enable Autopost by default when publishing content', 'autoshare-for-twitter' ),
 			'default' => true,
-		]
+		)
 	);
 
 	add_settings_field(
@@ -133,11 +133,11 @@ function register_settings() {
 		__NAMESPACE__ . '\checkbox_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name'    => 'enable_upload',
 			'choices' => __( 'Always add the featured image to tweets', 'autoshare-for-twitter' ),
 			'default' => true,
-		]
+		)
 	);
 
 	// X account connection table.
@@ -147,9 +147,9 @@ function register_settings() {
 		__NAMESPACE__ . '\twitter_accounts_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name' => 'autoshare_accounts',
-		]
+		)
 	);
 
 	// Register the credential setting section.
@@ -167,11 +167,11 @@ function register_settings() {
 		__NAMESPACE__ . '\text_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-cred_section',
-		[
+		array(
 			'name'        => 'api_key',
 			'class'       => 'large-text',
 			'placeholder' => __( 'paste your API Key here', 'autoshare-for-twitter' ),
-		]
+		)
 	);
 
 	// API Secret.
@@ -181,11 +181,11 @@ function register_settings() {
 		__NAMESPACE__ . '\text_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-cred_section',
-		[
+		array(
 			'name'        => 'api_secret',
 			'class'       => 'large-text',
 			'placeholder' => __( 'paste your API Key Secret here', 'autoshare-for-twitter' ),
-		]
+		)
 	);
 }
 
@@ -452,7 +452,7 @@ function options_page() {
  * @return array
  */
 function action_links( $links ) {
-	$new_links = [];
+	$new_links = array();
 	if ( Utils\is_twitter_configured() ) {
 		$new_links['settings'] = sprintf(
 			/* translators: %s is the plugin setting page URL */
