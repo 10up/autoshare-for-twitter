@@ -47,3 +47,8 @@ jobs:
         with:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: autoshare-for-twitter
+          # missing_composer_json_file: the zip ships vendor/ (TwitterOAuth and Composer's autoloader) but not composer.json, which .distignore leaves out.
+          # upgrade_notice_limit: the 2.0.0 upgrade notice predates the 300-character limit.
+          ignore-codes: |
+            missing_composer_json_file
+            upgrade_notice_limit
