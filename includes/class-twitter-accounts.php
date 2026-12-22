@@ -150,7 +150,7 @@ class Twitter_Accounts {
 
 			// Save account details.
 			$this->save_twitter_account( $account );
-			$this->set_connection_notice( 'success', __( 'X/Twitter account authenticated successfully' ) );
+			$this->set_connection_notice( 'success', __( 'X/Twitter account authenticated successfully', 'autoshare-for-twitter' ) );
 		} catch ( \Exception $e ) {
 			$error_message = $e->getMessage();
 			$this->set_connection_notice( 'error', $error_message );
@@ -187,7 +187,7 @@ class Twitter_Accounts {
 			// Delete account details.
 			$this->delete_twitter_account( $account_id );
 
-			$this->set_connection_notice( 'success', __( 'Twitter account disconnected successfully' ) );
+			$this->set_connection_notice( 'success', __( 'Twitter account disconnected successfully', 'autoshare-for-twitter' ) );
 		} catch ( \Exception $e ) {
 			$this->set_connection_notice( 'error', __( 'Something went wrong. Please try again.', 'autoshare-for-twitter' ) );
 		}
