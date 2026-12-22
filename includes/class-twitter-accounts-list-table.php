@@ -7,6 +7,11 @@
 
 namespace TenUp\AutoshareForTwitter\List_Table;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
 
 if ( ! class_exists( '\\WP_List_Table' ) ) {

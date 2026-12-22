@@ -8,6 +8,11 @@
 
 namespace TenUp\AutoshareForTwitter\Utils;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use DateTime;
 use DateTimeZone;
 use WP_Post;

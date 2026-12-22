@@ -7,6 +7,11 @@
 
 namespace TenUp\AutoshareForTwitter\Core\Post_Transition;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use TenUp\AutoshareForTwitter\Core\Publish_Tweet\Publish_Tweet;
 use TenUp\AutoshareForTwitter\Core\AST_Staging\AST_Staging;
 use TenUp\AutoshareForTwitter\Core\Post_Meta as Meta;

@@ -7,6 +7,11 @@
 
 namespace TenUp\AutoshareForTwitter\Core\Admin;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use TenUp\AutoshareForTwitter\Utils;
 use TenUp\AutoshareForTwitter\List_Table\Twitter_Accounts_List_Table;
 

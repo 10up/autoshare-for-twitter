@@ -8,6 +8,11 @@
 
 namespace TenUp\AutoshareForTwitter\Admin\Assets;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
 
 use function TenUp\AutoshareForTwitter\Utils\get_autoshare_for_twitter_meta;

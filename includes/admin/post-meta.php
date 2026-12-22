@@ -7,6 +7,11 @@
 
 namespace TenUp\AutoshareForTwitter\Core\Post_Meta;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Aliases
  */
