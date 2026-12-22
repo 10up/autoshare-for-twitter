@@ -134,7 +134,7 @@ class Twitter_Accounts {
 			$access_token   = $this->twitter_api->get_access_token( $oauth_token, $oauth_token_secret, $oauth_verifier );
 
 			if ( ! $access_token || ! isset( $access_token['oauth_token'] ) || ! isset( $access_token['oauth_token_secret'] ) ) {
-				throw new \Exception( 'autoshare_twitter_authorize_error', __( 'Something went wrong while fetching the access token. Please try again', 'autoshare-for-twitter' ) );
+				throw new \Exception( __( 'Something went wrong while fetching the access token. Please try again', 'autoshare-for-twitter' ) );
 			}
 
 			// Remove temporary credentials from cookies.
