@@ -65,7 +65,7 @@
 		if ( 'statusText' in error && 'status' in error ) {
 			errorText = `${ adminAutoshareForTwitter.errorText } ${ error.status }: ${ error.statusText }`;
 		} else {
-			errorText = adminAutoshareForTwitter.unkonwnErrorText;
+			errorText = adminAutoshareForTwitter.unknownErrorText;
 		}
 
 		errorMessageContainer.innerText = errorText;
