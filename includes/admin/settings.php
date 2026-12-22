@@ -42,9 +42,9 @@ function admin_menu() {
 /**
  * Sanitize and validate user input.
  *
- * @param string $post The user input to sanitize and validate.
+ * @param array<string, mixed> $post The user input to sanitize and validate.
  *
- * @return array The sanitized and validated values.
+ * @return array<string, mixed> The sanitized and validated values.
  */
 function sanitize_settings( $post ) {
 	$options = get_option( AT_SETTINGS );
@@ -192,7 +192,7 @@ function register_settings() {
 /**
  * Helper for outputting a text field.
  *
- * @param array $args The field arguments.
+ * @param array<string, mixed> $args The field arguments.
  *
  * @return void
  */
@@ -216,7 +216,7 @@ function text_field_cb( $args ) {
 /**
  * Helper for outputting a radio field.
  *
- * @param array $args The field arguments.
+ * @param array<string, mixed> $args The field arguments.
  *
  * @return void
  */
@@ -245,7 +245,7 @@ function radio_field_cb( $args ) {
 /**
  * Helper for outputting a checkbox field.
  *
- * @param array $args The field arguments.
+ * @param array<string, mixed> $args The field arguments.
  *
  * @return void
  */
@@ -295,7 +295,7 @@ function checkbox_field_cb( $args ) {
 /**
  * Helper for outputting a X account list table.
  *
- * @param array $args The field arguments.
+ * @param array<string, mixed> $args The field arguments.
  *
  * @return void
  */
@@ -447,9 +447,9 @@ function options_page() {
 /**
  * Plugin action links for AT.
  *
- * @param array $links Current action links.
+ * @param array<int|string, string> $links Current action links.
  *
- * @return array
+ * @return array<int|string, string>
  */
 function action_links( $links ) {
 	$new_links = array();

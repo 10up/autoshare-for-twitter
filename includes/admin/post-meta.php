@@ -62,9 +62,9 @@ function setup() {
  * Handles the saving of post_meta to catch the times the ajax save might not run.
  * Like when clicking 'Save Draft' or 'Publish' straight from the tweet body field.
  *
- * @param int     $post_id The post id.
- * @param WP_Post $post Post object.
- * @param boolean $update Whether the post already exists.
+ * @param int           $post_id The post id.
+ * @param \WP_Post|null $post    Post object.
+ * @param boolean       $update  Whether the post already exists.
  *
  * @return void
  */
@@ -94,7 +94,7 @@ function save_tweet_meta( $post_id, $post = null, $update = true ) {
 /**
  * Provides data passed from the post editor form.
  *
- * @return array
+ * @return array<string, mixed>|false|null
  */
 function get_autoshare_post_form_data() {
 	// Using FILTER_DEFAULT here as data is being passed to sanitize function.
@@ -103,7 +103,7 @@ function get_autoshare_post_form_data() {
 	/**
 	 * Filters data received from the post form.
 	 *
-	 * @param array $data
+	 * @param array<string, mixed>|false|null $data The submitted data, false if it is not an array, or null if none was sent.
 	 */
 	return apply_filters( 'autoshare_post_form_data', $data );
 }
@@ -112,8 +112,8 @@ function get_autoshare_post_form_data() {
  * Sanitizes autoshare-related fields passed while saving a post.
  *
  * @since 1.0.0
- * @param array $data Form data.
- * @return array Filtered form data.
+ * @param array<string, mixed>|false|null $data Form data.
+ * @return array<string, mixed> Filtered form data.
  */
 function sanitize_autoshare_for_twitter_meta_data( $data ) {
 	if ( empty( $data ) || ! is_array( $data ) ) {
@@ -145,8 +145,9 @@ function sanitize_autoshare_for_twitter_meta_data( $data ) {
  * Saves fields in an array of autoshare meta.
  *
  * @since 1.0.0
- * @param int   $post_id WP_Post ID.
- * @param array $data Associative array of data to save.
+ * @param int                  $post_id WP_Post ID.
+ * @param array<string, mixed> $data    Associative array of data to save.
+ * @return void
  */
 function save_autoshare_for_twitter_meta_data( $post_id, $data ) {
 	if ( ! is_array( $data ) ) {
@@ -206,10 +207,11 @@ function save_autoshare_for_twitter_meta_data( $post_id, $data ) {
 /**
  * Add Autopost for X metabox on post/post types.
  *
- * @param string  $post_type Post Type.
- * @param WP_Post $post      WP_Post object.
+ * @param string   $post_type Post Type.
+ * @param \WP_Post $post      WP_Post object.
  *
  * @since 1.3.0
+ * @return void
  */
 function autoshare_for_twitter_metabox( $post_type, $post ) {
 	/**
@@ -281,6 +283,7 @@ function render_tweet_submitbox( $post ) {
  * Render the X accounts to be used for autoposting.
  *
  * @param int $post_id The post ID.
+ * @return void
  */
 function render_twitter_accounts( $post_id ) {
 	$post_status = get_post_status( $post_id );
@@ -330,8 +333,8 @@ function render_twitter_accounts( $post_id ) {
  *
  * @since 1.0.0
  *
- * @param int|WP_Post $post The post we are rendering on.
- * @return array Associative array containing a message and a URL if the post was tweeted.
+ * @param int|\WP_Post $post The post we are rendering on.
+ * @return array<string, array<int, array<string, string>>> Associative array containing a message and a URL if the post was tweeted.
  */
 function get_tweet_status_message( $post ) {
 	$post           = get_post( $post );
@@ -415,7 +418,7 @@ function get_tweet_status_message( $post ) {
  *
  * @since 1.3.0
  *
- * @param int|WP_Post $post The post we are rendering on.
+ * @param int|\WP_Post $post The post we are rendering on.
  * @return string markup containing the tweet status logs if the post was tweeted.
  */
 function get_tweet_status_logs( $post ) {
@@ -474,7 +477,7 @@ function get_tweet_status_logs( $post ) {
  * Outputs the markup and language to be used when a post has been successfully
  * sent to X
  *
- * @param array $status_meta The status meta.
+ * @param array<string, mixed> $status_meta The status meta.
  *
  * @return string
  */
@@ -498,7 +501,7 @@ function markup_published( $status_meta ) {
  * Outputs the markup and language to be used when a post has had an error
  * when posting to X
  *
- * @param array $status_meta The status meta.
+ * @param array<string, mixed> $status_meta The status meta.
  *
  * @return string
  */
@@ -525,7 +528,7 @@ function markup_error( $status_meta ) {
  * Outputs the markup and language to be used when a post NOT been auto-posted to X.
  * Also considered a fallback message of sorts.
  *
- * @param array $status_meta The status meta.
+ * @param array<string, mixed> $status_meta The status meta.
  *
  * @return string
  */

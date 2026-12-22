@@ -17,6 +17,8 @@ const POST_TYPE_SUPPORT_FEATURE = 'autoshare-for-twitter';
 
 /**
  * The main setup action.
+ *
+ * @return void
  */
 function setup() {
 	require_once plugin_dir_path( AUTOSHARE_FOR_TWITTER ) . 'includes/admin/assets.php';
@@ -66,6 +68,8 @@ add_action( 'autoshare_for_twitter_loaded', __NAMESPACE__ . '\setup' );
  * Adds autoshare support for enabled post types, and add Autopost status column.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function set_post_type_supports_with_custom_columns() {
 	// Loop through all the supported post types and add tweet status column.
@@ -81,6 +85,8 @@ function set_post_type_supports_with_custom_columns() {
  * Enable autoshare by default.
  *
  * @since 1.0.0
+ *
+ * @return bool
  */
 function maybe_enable_autoshare_by_default() {
 	return (bool) Utils\get_autoshare_for_twitter_settings( 'enable_default' );
@@ -108,7 +114,8 @@ function maybe_disable_upload_image( $attachment_id, $post ) {
 /**
  * Add 'Tweeted' column for supported post types.
  *
- * @param array $columns Supported columns for a post type.
+ * @param array<string, string> $columns Supported columns for a post type.
+ * @return array<string, string>
  */
 function modify_post_type_add_tweet_status_column( $columns ) {
 	// Do this so our custom column doesn't end up being the last one, messing up UI.
@@ -130,8 +137,9 @@ function modify_post_type_add_tweet_status_column( $columns ) {
 /**
  * Add tweet status data to each row.
  *
- * @param  string $column_name Column name.
- * @param  int    $post_id Post ID.
+ * @param string $column_name Column name.
+ * @param int    $post_id     Post ID.
+ * @return void
  */
 function modify_post_type_add_tweet_status( $column_name, $post_id ) {
 	if ( 'is_tweeted' !== $column_name ) {
@@ -183,6 +191,8 @@ function modify_post_type_add_tweet_status( $column_name, $post_id ) {
  * Display admin notice to migrate to Twitter v2 API.
  *
  * @since 2.0.0
+ *
+ * @return void
  */
 function migrate_to_twitter_v2_api() {
 	$show_notice = get_option( 'autoshare_migrate_to_v2_api_notice_dismissed', false );
@@ -214,6 +224,8 @@ function migrate_to_twitter_v2_api() {
  * Handle notice dismissal.
  *
  * @since 2.0.0
+ *
+ * @return void
  */
 function handle_notice_dismiss() {
 	if (
@@ -228,11 +240,11 @@ function handle_notice_dismiss() {
 /**
  * Update the account rate limits from the last X/Twitter API request.
  *
- * @param  object     $response     The response from the X/Twitter endpoint.
- * @param  array      $update_data  Data to send to the X/Twitter endpoint.
- * @param  \WP_Post   $post         The post associated with the tweet.
- * @param  string     $account_id   The account ID associated with the tweet.
- * @param  array|null $last_headers The headers from the last request.
+ * @param object                    $response     The response from the X/Twitter endpoint.
+ * @param array<string, mixed>      $update_data  Data to send to the X/Twitter endpoint.
+ * @param \WP_Post                  $post         The post associated with the tweet.
+ * @param string                    $account_id   The account ID associated with the tweet.
+ * @param array<string, mixed>|null $last_headers The headers from the last request.
  * @return void
  */
 function update_account_rate_limits( $response, $update_data, $post, $account_id, $last_headers ) {
@@ -397,9 +409,9 @@ function display_rate_monitor_dashboard_widget() {
 /**
  * Parse the last headers from the X/Twitter API response.
  *
- * @param  array $last_headers The headers from the last request.
- * @param  array $map          The map of X/Twitter headers to internal WP keys.
- * @return array
+ * @param array<string, mixed>  $last_headers The headers from the last request.
+ * @param array<string, string> $map          The map of X/Twitter headers to internal WP keys.
+ * @return array<string, mixed>
  */
 function parse_last_headers( $last_headers, $map ) {
 
@@ -440,7 +452,7 @@ function human_readable_time( $timestamp, $date_format = '' ) {
 /**
  * Get user rate limits markup.
  *
- * @param  array $rate_limits Rate limits.
+ * @param array<string, mixed> $rate_limits Rate limits.
  * @return string
  */
 function get_user_rate_limits_markup( $rate_limits ) {
@@ -467,7 +479,7 @@ function get_user_rate_limits_markup( $rate_limits ) {
 /**
  * Get app rate limits markup.
  *
- * @param  array $rate_limits Rate limits.
+ * @param array<string, mixed> $rate_limits Rate limits.
  * @return string
  */
 function get_app_rate_limits_markup( $rate_limits ) {

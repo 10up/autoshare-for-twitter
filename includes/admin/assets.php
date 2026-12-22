@@ -33,6 +33,8 @@ const SCRIPT_HANDLE = 'autoshare_for_twitter';
  * Adds WP hook callbacks.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function add_hook_callbacks() {
 	add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\enqueue_shared_assets' );
@@ -45,6 +47,8 @@ function add_hook_callbacks() {
  * Enqueues assets shared by WP5.0 and classic editors.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function enqueue_shared_assets() {
 	wp_enqueue_style(
@@ -67,6 +71,8 @@ function enqueue_shared_assets() {
  * Enqueues assets shared by WP5.0 and classic editors.
  *
  * @since 1.0.2
+ *
+ * @return void
  */
 function enqueue_settings_assets() {
 	$current_screen = get_current_screen();
@@ -96,6 +102,7 @@ function enqueue_settings_assets() {
  *
  * @since 1.0.0
  * @param string $hook The current admin page.
+ * @return void
  */
 function maybe_enqueue_classic_editor_assets( $hook ) {
 	if ( ! in_array( $hook, array( 'post-new.php', 'post.php' ), true ) ) {
@@ -127,6 +134,8 @@ function maybe_enqueue_classic_editor_assets( $hook ) {
  * Enqueues block editor assets.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function enqueue_editor_assets() {
 	if ( ! opted_into_autoshare_for_twitter( get_the_ID() ) ) {
@@ -175,6 +184,7 @@ function enqueue_editor_assets() {
  *
  * @since 1.0.0
  * @param string $handle Handle of the JS script intended to consume the data.
+ * @return void
  */
 function localize_data( $handle = SCRIPT_HANDLE ) {
 	$post_id = intval( get_the_ID() );

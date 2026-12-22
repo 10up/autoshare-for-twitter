@@ -32,18 +32,18 @@ class Publish_Tweet {
 	/**
 	 * POST a status update.
 	 *
-	 * @param string   $body The tweet body.
-	 * @param \WP_Post $post The post object.
-	 * @param int|null $account_id The Twitter account ID.
+	 * @param string      $body       The tweet body.
+	 * @param \WP_Post    $post       The post object.
+	 * @param string|null $account_id The Twitter account ID.
 	 *
-	 * @return object
+	 * @return object|null
 	 */
 	public function status_update( $body, $post, $account_id = null ) {
 		$this->twitter_api = new Twitter_API( $account_id );
 
 		// Bail early if the body text is empty.
 		if ( empty( $body ) ) {
-			return;
+			return null;
 		}
 
 		$update_data = array(
@@ -66,17 +66,17 @@ class Publish_Tweet {
 		 * @see https://twitteroauth.com/
 		 * @see https://developer.twitter.com/en/docs/tweets/post-and-engage/api-reference/post-statuses-update
 		 *
-		 * @param array   Data sent to the Twitter endpoint.
-		 * @param \WP_Post The post associated with the tweet.
+		 * @param array<string, mixed> $update_data Data sent to the Twitter endpoint.
+		 * @param \WP_Post             $post        The post associated with the tweet.
 		 */
 		$update_data = apply_filters( 'autoshare_for_twitter_tweet', $update_data, $post );
 
 		/**
 		 * Filters the client response before it is sent, to facilitate caching and testing.
 		 *
-		 * @param null|mixed Any non-null value will suppress the request to the Twitter endpoint.
-		 * @param array      Data to send to the Twitter endpoint.
-		 * @param \WP_Post    The post associated with the tweet.
+		 * @param mixed                $response    Any non-null value will suppress the request to the Twitter endpoint.
+		 * @param array<string, mixed> $update_data Data to send to the Twitter endpoint.
+		 * @param \WP_Post             $post        The post associated with the tweet.
 		 */
 		$response = apply_filters( 'autoshare_for_twitter_pre_status_update', null, $update_data, $post );
 
@@ -93,11 +93,11 @@ class Publish_Tweet {
 		/**
 		 * Fires after the request to the Twitter endpoint had been made.
 		 *
-		 * @param array|object The response from the Twitter endpoint.
-		 * @param array        Data to send to the Twitter endpoint.
-		 * @param \WP_Post     The post associated with the tweet.
-		 * @param int|null     The Twitter account ID.
-		 * @param array        The headers from the last request.
+		 * @param array<string, mixed>|object $response     The response from the Twitter endpoint.
+		 * @param array<string, mixed>        $update_data  Data to send to the Twitter endpoint.
+		 * @param \WP_Post                    $post         The post associated with the tweet.
+		 * @param string|null                 $account_id   The Twitter account ID.
+		 * @param array<string, mixed>        $last_headers The headers from the last request.
 		 */
 		do_action( 'autoshare_for_twitter_after_status_update', $response, $update_data, $post, $account_id, $last_headers );
 
@@ -115,7 +115,7 @@ class Publish_Tweet {
 		/**
 		 * Filters the maximum file size of images to send to Twitter.
 		 *
-		 * @param int Default 5MB.
+		 * @param int $max_filesize Default 5MB.
 		 */
 		return apply_filters( 'autoshare_for_twitter_max_image_size', 5000000 ); // 5MB default.
 	}
@@ -123,8 +123,8 @@ class Publish_Tweet {
 	/**
 	 * Retrieves the URL of the largest version of an attachment image accepted by the ComputerVision service.
 	 *
-	 * @param string $full_image The path to the full-sized image source file.
-	 * @param array  $sizes      Intermediate size data from attachment meta.
+	 * @param string                              $full_image The path to the full-sized image source file.
+	 * @param array<string, array<string, mixed>> $sizes      Intermediate size data from attachment meta.
 	 * @return string|null The image path, or null if no acceptable image found.
 	 */
 	public function get_largest_acceptable_image( $full_image, $sizes ) {
@@ -179,8 +179,8 @@ class Publish_Tweet {
 		 *
 		 * @since 1.0.0
 		 *
-		 * @param null|int An attachment ID, null to fall back to the featured image, or false to send no image.
-		 * @param \WP_Post  The post associated with the tweet.
+		 * @param int|false|null $attachment_id An attachment ID, null to fall back to the featured image, or false to send no image.
+		 * @param \WP_Post       $post          The post associated with the tweet.
 		 */
 		$attachment_id = apply_filters( 'autoshare_for_twitter_attached_image', null, $post );
 
@@ -198,7 +198,7 @@ class Publish_Tweet {
 
 		$metadata = wp_get_attachment_metadata( $attachment_id );
 		if ( ! is_array( $metadata ) ) {
-			return;
+			return null;
 		}
 
 		$file = $this->get_largest_acceptable_image(
@@ -226,8 +226,8 @@ class Publish_Tweet {
 		/**
 		 * Filters the media upload ID before the request is sent.
 		 *
-		 * @param null|mixed Any non-null value will suppress the request to Twitter's media upload endpoint.
-		 * @param string     The path to the image file.
+		 * @param mixed  $media_upload_id Any non-null value will suppress the request to Twitter's media upload endpoint.
+		 * @param string $image           The path to the image file.
 		 */
 		$media_upload_id = apply_filters( 'autoshare_for_twitter_pre_media_upload', null, $image );
 
@@ -246,9 +246,9 @@ class Publish_Tweet {
 		/**
 		 * Fires after an image has been uploaded to Twitter.
 		 *
-		 * @param int    The Twitter ID for the uploaded image.
-		 * @param string The path to the image file that was uploaded to Twitter.
-		 * @param object The full response object recieved from Twitter.
+		 * @param int         $media_upload_id The Twitter ID for the uploaded image.
+		 * @param string      $image           The path to the image file that was uploaded to Twitter.
+		 * @param object|null $response        The full response object recieved from Twitter.
 		 */
 		do_action( 'autoshare_for_twitter_after_media_upload', $media_upload_id, $image, $response );
 

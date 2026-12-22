@@ -40,6 +40,8 @@ class Twitter_Accounts {
 
 	/**
 	 * Inintialize the class and register the actions needed.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		add_action( 'admin_notices', array( $this, 'twitter_connection_notices' ) );
@@ -50,6 +52,8 @@ class Twitter_Accounts {
 
 	/**
 	 * Authorize the user with Twitter.
+	 *
+	 * @return void
 	 */
 	public function twitter_authorize() {
 		// Check if the user has the correct permissions.
@@ -106,6 +110,8 @@ class Twitter_Accounts {
 	 * Callback for Twitter authorization process.
 	 *
 	 * @throws \Exception If the request token is not valid.
+	 *
+	 * @return void
 	 */
 	public function authoshare_authorize_user_callback() {
 		// Check if the user has the correct permissions.
@@ -163,6 +169,8 @@ class Twitter_Accounts {
 
 	/**
 	 * Disconnect X account.
+	 *
+	 * @return void
 	 */
 	public function twitter_disconnect() {
 		// Check if the user has the correct permissions.
@@ -222,6 +230,7 @@ class Twitter_Accounts {
 	 *
 	 * @param string $type    Notice type.
 	 * @param string $message Notice message.
+	 * @return void
 	 */
 	public function set_connection_notice( $type, $message ) {
 		set_transient(
@@ -236,6 +245,8 @@ class Twitter_Accounts {
 
 	/**
 	 * Get connection notice.
+	 *
+	 * @return array<string, string>|false
 	 */
 	public function get_connection_notice() {
 		$notice = get_transient( 'autoshare_for_twitter_connection_notice' );
@@ -247,7 +258,7 @@ class Twitter_Accounts {
 	/**
 	 * Save connected Twitter account details.
 	 *
-	 * @param array $account Twitter Account Data.
+	 * @param array<string, mixed> $account Twitter Account Data.
 	 * @return void
 	 */
 	public function save_twitter_account( $account ) {
@@ -276,7 +287,7 @@ class Twitter_Accounts {
 	 *
 	 * @param bool $info_only Whether to return only the account info.
 	 *
-	 * @return array
+	 * @return array<int|string, array<string, mixed>>
 	 */
 	public function get_twitter_accounts( $info_only = false ) {
 		$accounts = get_option( $this->twitter_accounts_key, array() );
@@ -313,7 +324,7 @@ class Twitter_Accounts {
 	 * Get connected Twitter account details.
 	 *
 	 * @param string $id Twitter Account ID.
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	public function get_twitter_account( $id ) {
 		$accounts = $this->get_twitter_accounts();

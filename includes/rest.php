@@ -46,6 +46,8 @@ const AUTOSHARE_FOR_TWITTER_REST_ROUTE = 'post-autoshare-for-twitter-meta';
  * Adds WP hook callbacks.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function add_hook_callbacks() {
 	add_action( 'rest_api_init', __NAMESPACE__ . '\register_post_autoshare_for_twitter_meta_rest_route' );
@@ -56,6 +58,8 @@ function add_hook_callbacks() {
  * Registers the autoshare REST route.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function register_post_autoshare_for_twitter_meta_rest_route() {
 	register_rest_route(
@@ -125,7 +129,7 @@ function post_autoshare_for_twitter_meta_rest_route( $post_id ) {
  * Checks whether the current user has permission to update autoshare metadata.
  *
  * @since 1.0.0
- * @param WP_REST_Request $request A REST request containing post autoshare metadata to update.
+ * @param \WP_REST_Request<array<string, mixed>> $request A REST request containing post autoshare metadata to update.
  * @return boolean
  */
 function update_post_autoshare_for_twitter_meta_permission_check( $request ) {
@@ -136,7 +140,7 @@ function update_post_autoshare_for_twitter_meta_permission_check( $request ) {
  * Updates autoshare metadata associated with a post.
  *
  * @since 1.0.0
- * @param WP_REST_Request $request A REST request containing post autoshare metadata to update.
+ * @param \WP_REST_Request<array<string, mixed>> $request A REST request containing post autoshare metadata to update.
  * @return WP_REST_Response REST response with information about the current autoshare status.
  */
 function update_post_autoshare_for_twitter_meta( $request ) {
@@ -167,6 +171,8 @@ function update_post_autoshare_for_twitter_meta( $request ) {
  * Adds a REST field returning the tweet status message array for the current post.
  *
  * @since 0.1.0
+ *
+ * @return void
  */
 function register_tweet_status_rest_field() {
 	register_rest_field(

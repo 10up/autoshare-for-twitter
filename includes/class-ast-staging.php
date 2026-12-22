@@ -18,6 +18,8 @@ class AST_Staging {
 
 	/**
 	 * Add actions
+	 *
+	 * @return void
 	 */
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'maybe_add_autoshare_live_url' ) );
@@ -29,6 +31,8 @@ class AST_Staging {
 	 * Handle site change notice actions
 	 *
 	 * @since 1.2.0
+	 *
+	 * @return void
 	 */
 	public static function handle_site_change_notice_actions() {
 		if ( ! self::is_production_site() && current_user_can( 'manage_options' ) ) {
@@ -53,6 +57,8 @@ class AST_Staging {
 	 * Displays a notice when plugin is being run on a different site, like a staging or testing site.
 	 *
 	 * @since 1.2.0
+	 *
+	 * @return void
 	 */
 	public static function handle_site_change_notice() {
 		if (
@@ -138,6 +144,8 @@ class AST_Staging {
 	 * Save autoshare live site URL in database if it is not saved.
 	 *
 	 * @since 1.2.0
+	 *
+	 * @return void
 	 */
 	public static function maybe_add_autoshare_live_url() {
 		$autoshare_liveurl = get_option( 'autoshare_liveurl', false );
@@ -154,6 +162,8 @@ class AST_Staging {
 	 * This key is checked to determine if this database has moved to a different URL.
 	 *
 	 * @since 1.2.0
+	 *
+	 * @return void
 	 */
 	public static function set_autoshare_live_url_lock() {
 		update_option( 'autoshare_liveurl', self::get_autoshare_live_url_lock_key() );
@@ -184,6 +194,8 @@ class AST_Staging {
 	 * This URL is set by `self::set_autoshare_live_url_lock()`. This function removes the obfuscation to get a raw URL.
 	 *
 	 * @since 1.2.0
+	 *
+	 * @return string
 	 */
 	public static function get_authoshare_live_url() {
 		$url = get_option( 'autoshare_liveurl', '' );
