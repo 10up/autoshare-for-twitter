@@ -44,6 +44,7 @@ class AST_Staging {
 					update_option( 'autoshare_ignore_duplicate_site_notice', self::get_autoshare_live_url_lock_key() );
 				}
 				wp_safe_redirect( remove_query_arg( array( 'autoshare_duplicate_site', '_astnonce' ) ) );
+				exit;
 			}
 		}
 	}
