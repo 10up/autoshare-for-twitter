@@ -125,7 +125,7 @@ class Twitter_Accounts {
 			$oauth_token_secret = isset( $_COOKIE['autoshare_oauth_token_secret'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['autoshare_oauth_token_secret'] ) ) : '';
 
 			// Check if the request token is valid.
-			if ( ! isset( $_REQUEST['oauth_token'] ) || sanitize_text_field( wp_unslash( $_REQUEST['oauth_token'] ) !== $oauth_token ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( ! isset( $_REQUEST['oauth_token'] ) || sanitize_text_field( wp_unslash( $_REQUEST['oauth_token'] ) ) !== $oauth_token ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				wp_die( 'Something went wrong. Please try again.' );
 			}
 
