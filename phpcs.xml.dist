@@ -107,6 +107,7 @@
 		<properties>
 			<property name="prefixes" type="array">
 				<element value="TenUp\AutoshareForTwitter" /><!-- Namespace -->
+				<element value="autoshare" /><!-- Public autoshare_* hooks -->
 				<element value="autoshare_for_twitter" /><!-- Constant, function, hook and variable prefix -->
 			</property>
 		</properties>

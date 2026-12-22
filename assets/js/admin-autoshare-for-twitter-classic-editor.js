@@ -1,7 +1,7 @@
 /**
  * Handles the Autoshare JS.
  *
- * @param $
+ * @param {Object} $ jQuery.
  * @todo soooo much dependency :facepalm:
  */
 ( function ( $ ) {
@@ -58,7 +58,7 @@
 
 	/**
 	 * Callback for failed requests.
-	 * @param error
+	 * @param {Response|Error} error The failed response, or the error thrown.
 	 */
 	function onRequestFail( error ) {
 		let errorText = '';
@@ -76,8 +76,8 @@
 
 	/**
 	 * AJAX handler
-	 * @param event
-	 * @param status
+	 * @param {Event}   event  The event that triggered the request.
+	 * @param {boolean} status Whether autosharing is enabled.
 	 */
 	function handleRequest( event, status = $tweetPost.prop( 'checked' ) ) {
 		const data = {};
@@ -107,16 +107,16 @@
 
 				return response.json();
 			} )
-			.then( function ( data ) {
+			.then( function ( result ) {
 				errorMessageContainer.innerText = '';
 
-				if ( data.enabled ) {
+				if ( result.enabled ) {
 					$tweetPost.prop( 'checked', true );
 				} else {
 					$tweetPost.prop( 'checked', false );
 				}
 
-				if ( data.allowImage ) {
+				if ( result.allowImage ) {
 					$allowTweetImage.prop( 'checked', true );
 				} else {
 					$allowTweetImage.prop( 'checked', false );
@@ -174,9 +174,9 @@
 		if ( limit <= count ) {
 			counterWrap.classList.remove( 'near-limit' );
 			counterWrap.classList.add( 'over-limit' );
-			/* translators: %d is post message character count */
 			$( counterWrap ).text(
 				sprintf(
+					/* translators: %d is post message character count */
 					__( '%d - Too Long!', 'autoshare-for-twitter' ),
 					count
 				)
@@ -184,9 +184,9 @@
 		} else if ( 240 <= count ) {
 			counterWrap.classList.remove( 'over-limit' );
 			counterWrap.classList.add( 'near-limit' );
-			/* translators: %d is post message character count */
 			$( counterWrap ).text(
 				sprintf(
+					/* translators: %d is post message character count */
 					__( '%d - Getting Long!', 'autoshare-for-twitter' ),
 					count
 				)
@@ -218,7 +218,7 @@
 
 	/**
 	 * Show/Hide accounts and visibility options.
-	 * @param event
+	 * @param {Event} event The event that triggered the change.
 	 */
 	function toggleVisibility( event ) {
 		toggleAllowImageVisibility( event );
@@ -233,7 +233,7 @@
 
 	/**
 	 * Show/Hide "Use featured image in Tweet" checkbox.
-	 * @param event
+	 * @param {Event} event The event that triggered the change.
 	 */
 	function toggleAllowImageVisibility( event ) {
 		let hasMedia = wp.media.featuredImage.get();

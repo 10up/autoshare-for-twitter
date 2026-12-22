@@ -128,7 +128,7 @@ class Publish_Tweet {
 	 * @return string|null The image path, or null if no acceptable image found.
 	 */
 	public function get_largest_acceptable_image( $full_image, $sizes ) {
-		$file_size     = @filesize( $full_image ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		$file_size     = wp_filesize( $full_image );
 		$max_file_size = $this->get_max_filesize();
 
 		if ( $file_size && $max_file_size >= $file_size ) {
@@ -154,7 +154,7 @@ class Publish_Tweet {
 
 		foreach ( $sizes as $size ) {
 			$sized_file = str_replace( basename( $full_image ), $size['file'], $full_image );
-			$file_size  = @filesize( $sized_file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			$file_size  = wp_filesize( $sized_file );
 
 			if ( $file_size && $max_file_size >= $file_size ) {
 				return $sized_file;

@@ -156,7 +156,7 @@ function enqueue_editor_assets() {
 		),
 	);
 	if ( file_exists( $asset_file ) ) {
-		$asset_data = require $asset_file;
+		$asset_data = require $asset_file; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- The build's asset file, checked above.
 	}
 
 	wp_enqueue_script(

@@ -98,7 +98,7 @@ function save_tweet_meta( $post_id, $post = null, $update = true ) {
  */
 function get_autoshare_post_form_data() {
 	// Using FILTER_DEFAULT here as data is being passed to sanitize function.
-	$data = filter_input( INPUT_POST, META_PREFIX, FILTER_DEFAULT, FILTER_REQUIRE_ARRAY );
+	$data = filter_input( INPUT_POST, META_PREFIX, FILTER_DEFAULT, FILTER_REQUIRE_ARRAY ); // phpcs:ignore WordPressVIPMinimum.Security.PHPFilterFunctions.RestrictedFilter -- Sanitized by the caller.
 
 	/**
 	 * Filters data received from the post form.
@@ -588,7 +588,7 @@ function _safe_markup_default() {
 		<label for="<?php echo esc_attr( sprintf( '%s[%s]', META_PREFIX, TWEET_BODY_KEY ) ); ?>">
 			<?php esc_html_e( 'Custom Message', 'autoshare-for-twitter' ); ?>:
 		</label>
-		<span id="autoshare-for-twitter-counter-wrap" class="alignright"><?php echo esc_attr( $count ); ?></span>
+		<span id="autoshare-for-twitter-counter-wrap" class="alignright"><?php echo esc_html( $count ); ?></span>
 		<textarea
 			id="autoshare-for-twitter-text"
 			name="<?php echo esc_attr( sprintf( '%s[%s]', META_PREFIX, TWEET_BODY_KEY ) ); ?>"

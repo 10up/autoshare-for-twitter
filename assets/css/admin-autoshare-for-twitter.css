@@ -1,3 +1,6 @@
+/* The metabox and dashboard widget IDs are set in PHP. */
+/* stylelint-disable selector-id-pattern */
+
 #autoshare_for_twitter_metabox p::before {
 	display: inline-block;
 	margin-left: -1px;
@@ -79,11 +82,11 @@ span#autoshare-for-twitter-counter-wrap {
 }
 
 span.near-limit {
-	color: darkorange;
+	color: #ff8c00;
 }
 
 span.over-limit {
-	color: red;
+	color: #f00;
 }
 
 /* Styling for post columns */
@@ -205,7 +208,7 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 }
 
 #autoshare_for_twitter_metabox p#autoshare-for-twitter-error-message {
-	color: red;
+	color: #f00;
 }
 
 #autoshare_for_twitter_metabox .autoshare-for-twitter-tweet-now-wrapper span.spinner {

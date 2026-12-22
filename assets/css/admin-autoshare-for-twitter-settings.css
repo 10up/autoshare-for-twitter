@@ -81,6 +81,8 @@
 	background: #bbb;
 }
 
+/* The column ID is set in PHP. */
+/* stylelint-disable-next-line selector-id-pattern */
 .autoshare-settings table.twitter_accounts th#autoshare_accounts {
 	max-width: 160px;
 }

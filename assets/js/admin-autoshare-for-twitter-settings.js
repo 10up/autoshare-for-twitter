@@ -35,15 +35,15 @@
 	jQuery( document ).ready( function () {
 		jQuery( document ).on( 'click', '.astCopyToClipCard', function ( e ) {
 			e.preventDefault();
-			$el = jQuery( this );
+			const $el = jQuery( this );
 			const text = $el
 				.closest( 'p.copy-container' )
 				.find( 'span.copy-content' )
 				.first()
 				.text();
-			const $temp_input = jQuery( '<textarea style="opacity:0">' );
-			jQuery( 'body' ).append( $temp_input );
-			$temp_input.val( text ).trigger( 'select' );
+			const $tempInput = jQuery( '<textarea style="opacity:0">' );
+			jQuery( 'body' ).append( $tempInput );
+			$tempInput.val( text ).trigger( 'select' );
 			try {
 				document.execCommand( 'copy' );
 				const copyIcon = $el.html();
@@ -53,11 +53,12 @@
 					$el.html( copyIcon );
 					$el.removeAttr( 'disabled' );
 				}, 1000 );
-			} catch ( err ) {
-				alert( 'Copy to clipboard failed' );
+			} catch {
+				// eslint-disable-next-line no-alert
+				window.alert( 'Copy to clipboard failed' );
 			}
 
-			$temp_input.remove();
+			$tempInput.remove();
 		} );
 	} );
 } )();

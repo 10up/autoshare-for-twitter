@@ -33,6 +33,7 @@ export function TwitterAccounts() {
 						<strong>
 							{ __( 'Note:', 'autoshare-for-twitter' ) }
 						</strong>{ ' ' }
+						{ /* eslint-disable-next-line @wordpress/i18n-no-concatenation -- A separate sentence after a bold label. */ }
 						{ __(
 							'The displayed API rate limits are updated only when a tweet is posted. Since there is no dedicated endpoint for real-time usage data, the information provided may not fully reflect the current API usage, especially if other tweets are made through the same app.',
 							'autoshare-for-twitter'
