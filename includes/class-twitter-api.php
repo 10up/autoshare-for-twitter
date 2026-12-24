@@ -54,7 +54,7 @@ class Twitter_API {
 	/**
 	 * Construct the Twitter_API class.
 	 *
-	 * @param string $account_id The Twitter account ID.
+	 * @param string|null $account_id The Twitter account ID.
 	 */
 	public function __construct( $account_id = null ) {
 		$at_settings = Utils\get_autoshare_for_twitter_settings();
@@ -86,6 +86,8 @@ class Twitter_API {
 
 	/**
 	 *  Initialize the Twitter client.
+	 *
+	 * @return void
 	 */
 	public function init_client() {
 		$this->client = new TwitterOAuth(
@@ -100,7 +102,7 @@ class Twitter_API {
 	 * Request the Twitter token for initite authorization.
 	 *
 	 * @param string $callback_url The callback URL.
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	public function request_token( $callback_url ) {
 		return $this->client->oauth( 'oauth/request_token', array( 'oauth_callback' => $callback_url ) );
@@ -119,10 +121,10 @@ class Twitter_API {
 	/**
 	 * Get the Twitter access token. This is the final step in the authorization process.
 	 *
-	 * @param string $oauth_token         The OAuth token returned from the authorization step.
-	 * @param string $oauth_token_secret  The OAuth token secret returned from the authorization step.
-	 * @param string $oauth_verifier      The OAuth verifier returned from the authorization step.
-	 * @return array
+	 * @param string $oauth_token        The OAuth token returned from the authorization step.
+	 * @param string $oauth_token_secret The OAuth token secret returned from the authorization step.
+	 * @param string $oauth_verifier     The OAuth verifier returned from the authorization step.
+	 * @return array<string, mixed>
 	 */
 	public function get_access_token( $oauth_token, $oauth_token_secret, $oauth_verifier ) {
 		$this->access_token        = $oauth_token;
@@ -136,9 +138,9 @@ class Twitter_API {
 	/**
 	 * Get Twitter account by access token and access token secret.
 	 *
-	 * @param string $access_token         The access token.
-	 * @param string $access_token_secret  The access token secret.
-	 * @return array|\WP_Error
+	 * @param string $access_token        The access token.
+	 * @param string $access_token_secret The access token secret.
+	 * @return array<string, mixed>|\WP_Error
 	 */
 	public function get_twitter_account_by_token( $access_token, $access_token_secret ) {
 		$this->access_token        = $access_token;
@@ -153,7 +155,7 @@ class Twitter_API {
 	/**
 	 * Get the Twitter current account.
 	 *
-	 * @return array|\WP_Error
+	 * @return array<string, mixed>|\WP_Error
 	 */
 	public function get_current_account() {
 		$this->client->setApiVersion( '2' );
@@ -185,7 +187,7 @@ class Twitter_API {
 	/**
 	 * Send Tweet to Twitter.
 	 *
-	 * @param array $update_data Tweet data.
+	 * @param array<string, mixed> $update_data Tweet data.
 	 * @return object
 	 */
 	public function tweet( $update_data ) {
@@ -233,7 +235,7 @@ class Twitter_API {
 			/**
 			 * Filters the disconnect account request before it is sent, to facilitate testing.
 			 *
-			 * @param null|mixed Any non-null value will suppress the request to Twitter's API.
+			 * @param mixed $pre Any non-null value will suppress the request to Twitter's API.
 			 */
 			if ( ! is_null( apply_filters( 'autoshare_for_twitter_pre_disconnect_account', null ) ) ) {
 				return true;
@@ -250,7 +252,7 @@ class Twitter_API {
 	/**
 	 * Get the HTTP headers from the most recent request.
 	 *
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	public function get_last_headers() {
 		return $this->client->getLastXHeaders();

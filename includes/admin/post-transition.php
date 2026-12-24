@@ -7,6 +7,11 @@
 
 namespace TenUp\AutoshareForTwitter\Core\Post_Transition;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use TenUp\AutoshareForTwitter\Core\Publish_Tweet\Publish_Tweet;
 use TenUp\AutoshareForTwitter\Core\AST_Staging\AST_Staging;
 use TenUp\AutoshareForTwitter\Core\Post_Meta as Meta;
@@ -28,7 +33,7 @@ use const TenUp\AutoshareForTwitter\Core\Post_Meta\TWEET_BODY_KEY;
  */
 function setup() {
 	add_action( 'transition_post_status', __NAMESPACE__ . '\maybe_publish_tweet', 10, 3 );
-	add_action( 'wp_ajax_tenup_autoshare_retweet', __NAMESPACE__ . '\retweet', 10, 3 );
+	add_action( 'wp_ajax_tenup_autoshare_retweet', __NAMESPACE__ . '\retweet' );
 }
 
 /**
@@ -41,9 +46,9 @@ function setup() {
  *
  * @since 1.0.0
  *
- * @param string  $new_status The new status.
- * @param string  $old_status The old status.
- * @param WP_Post $post       The current post.
+ * @param string   $new_status The new status.
+ * @param string   $old_status The old status.
+ * @param \WP_Post $post       The current post.
  *
  * @return void
  */
@@ -130,14 +135,10 @@ function publish_tweet( $post_id, $force = false ) {
 
 		$connected_accounts = ( new Twitter_Accounts() )->get_twitter_accounts( true );
 		$twitter_accounts   = Utils\get_tweet_accounts( $post->ID );
-		if ( empty( $twitter_accounts ) ) {
-			return false;
-		}
-
-		$failed = false;
+		$failed             = false;
 		// Loop through each Tweet enabled Twitter accounts and publish the tweet.
 		foreach ( $twitter_accounts as $account_id ) {
-			$account  = $connected_accounts[ $account_id ] ?? [];
+			$account  = $connected_accounts[ $account_id ] ?? array();
 			$username = $account['username'] ?? '';
 
 			try {
@@ -187,6 +188,8 @@ function publish_tweet( $post_id, $force = false ) {
 
 /**
  * Handles Re-tweeting.
+ *
+ * @return void
  */
 function retweet() {
 	// Ensure the nonce is valid.
@@ -211,7 +214,7 @@ function retweet() {
 
 	// Send status logs markup for classic editor.
 	if ( isset( $_POST['is_classic'] ) && ! empty( $_POST['is_classic'] ) ) {
-		$message = [ 'message' => get_tweet_status_logs( $post_id ) ];
+		$message = array( 'message' => get_tweet_status_logs( $post_id ) );
 	} else {
 		$message = get_tweet_status_message( $post_id );
 	}
@@ -239,7 +242,6 @@ function validate_response( $response ) {
 			'id'         => $response->id,
 			'created_at' => gmdate( 'c' ), // Twitter API v2 doesn't return created_at.
 		);
-
 	} else {
 		$errors = $response->errors;
 		if ( empty( $response->errors ) && ! empty( $response->detail ) ) {
@@ -263,9 +265,10 @@ function validate_response( $response ) {
 /**
  * Responsible for adding the validated response as post meta.
  *
- * @param int    $post_id The post id.
- * @param object $data    The tweet request data.
- * @param string $handle  The Twitter account handle.
+ * @param int                            $post_id The post id.
+ * @param array<string, mixed>|\WP_Error $data    The tweet request data.
+ * @param string                         $handle  The Twitter account handle.
+ * @return void
  */
 function update_autoshare_for_twitter_meta_from_response( $post_id, $data, $handle = '' ) {
 
@@ -279,7 +282,7 @@ function update_autoshare_for_twitter_meta_from_response( $post_id, $data, $hand
 		);
 
 		// Twitter sent back an error. Most likely a duplicate message.
-	} elseif ( is_wp_error( $data ) ) {
+	} else {
 		$error_message = $data->error_data['autoshare_for_twitter_failed'][0];
 		// translators: %d is the error code.
 		$error_code_text = $error_message->code ? sprintf( __( 'Error: %d. ', 'autoshare-for-twitter' ), $error_message->code ) : '';
@@ -288,14 +291,6 @@ function update_autoshare_for_twitter_meta_from_response( $post_id, $data, $hand
 			'status'  => 'error',
 			'handle'  => $handle,
 			'message' => sanitize_text_field( $error_code_text . $error_message->message ),
-		);
-
-		// The default fallback message.
-	} else {
-		$response = array(
-			'status'  => 'unknown',
-			'handle'  => $handle,
-			'message' => __( 'This post was not published to Twitter.', 'autoshare-for-twitter' ),
 		);
 	}
 

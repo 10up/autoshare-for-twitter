@@ -1,0 +1,35 @@
+parameters:
+		# Rules
+		treatPhpDocTypesAsCertain: false
+		inferPrivatePropertyTypeFromConstructor: true
+		checkExplicitMixedMissingReturn: true
+		checkFunctionNameCase: true
+		checkInternalClassCaseSensitivity: true
+		checkTooWideReturnTypesInProtectedAndPublicMethods: true
+		polluteScopeWithAlwaysIterableForeach: false
+		polluteScopeWithLoopInitialAssignments: false
+		reportAlwaysTrueInLastCondition: true
+		reportStaticMethodSignatures: true
+		reportWrongPhpDocTypeInVarTag: true
+
+		# Configuration
+		level: 6
+		phpVersion:
+			min: 80200
+			max: 80500
+		tmpDir: tests/_output/phpstan
+		dynamicConstantNames:
+				AUTOSHARE_FOR_TWITTER_INC: string
+				AUTOSHARE_FOR_TWITTER_PATH: string
+				AUTOSHARE_FOR_TWITTER_URL: string
+		bootstrapFiles:
+				- autoshare-for-twitter.php
+		paths:
+				- autoshare-for-twitter.php
+				- includes/
+		excludePaths:
+			analyse:
+				- tests/
+				- vendor/
+			analyseAndScan:
+				- node_modules (?)

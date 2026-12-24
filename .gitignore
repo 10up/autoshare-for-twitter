@@ -1,11 +1,22 @@
-.DS_Store
-dist
-node_modules
-screenshots
-tests/coverage
-vendor
+# Dependencies
+/node_modules/
+/vendor/
 
-/artifacts
-tests/.phpunit.result.cache
-/release
+# Build output
+/dist/
+
+# Release packages
+/release/
+
+# Test output
+/artifacts/
+/tests/_output/*
+!/tests/_output/.gitkeep
+.phpunit.result.cache
+
+# Local overrides
+.wp-env.override.json
 .wp-env.test.override.json
+
+# OS files
+.DS_Store

@@ -8,6 +8,11 @@
 
 namespace TenUp\AutoshareForTwitter\Utils;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use DateTime;
 use DateTimeZone;
 use WP_Post;
@@ -34,9 +39,9 @@ function get_autoshare_for_twitter_meta( $id, $key ) {
 	/**
 	 * Filters autoshare metadata.
 	 *
-	 * @param mixed  Retrieved metadata.
-	 * @param int    Post ID.
-	 * @param string The meta key.
+	 * @param mixed  $data Retrieved metadata.
+	 * @param int    $id   Post ID.
+	 * @param string $key  The meta key.
 	 *
 	 * @since 1.0.0
 	 */
@@ -95,9 +100,9 @@ function autoshare_enabled( $post_id ) {
 	/**
 	 * Filters whether autoshare is enabled by default on a post type or post.
 	 *
-	 * @param bool   Whether autoshare is enabled by default. False by default.
-	 * @param string Post type.
-	 * @param int    The current post ID.
+	 * @param bool         $enabled   Whether autoshare is enabled by default. False by default.
+	 * @param string|false $post_type Post type.
+	 * @param int          $post_id   The current post ID.
 	 */
 	return apply_filters( 'autoshare_for_twitter_enabled_default', false, get_post_type( $post_id ), $post_id );
 }
@@ -117,11 +122,11 @@ function tweet_image_allowed( $post_id ) {
 	$is_allowed = (bool) get_autoshare_for_twitter_settings( 'enable_upload' );
 
 	/**
-	 * Filters whether autoshare is enabled by default on a post type or post.
+	 * Filters whether an image is allowed in a tweet, by post type or post.
 	 *
-	 * @param bool   Whether autoshare is enabled by default. True by default.
-	 * @param string Post type.
-	 * @param int    The current post ID.
+	 * @param bool         $is_allowed Whether an image is allowed in the tweet. True by default.
+	 * @param string|false $post_type Post type.
+	 * @param int          $post_id   The current post ID.
 	 */
 	return apply_filters( 'autoshare_for_twitter_tweet_image_allowed', $is_allowed, get_post_type( $post_id ), $post_id );
 }
@@ -131,10 +136,10 @@ function tweet_image_allowed( $post_id ) {
  *
  * @param int $post_id A post ID.
  *
- * @return array
+ * @return string[]
  */
 function get_tweet_accounts( $post_id ) {
-	$tweet_accounts = [];
+	$tweet_accounts = array();
 	if ( has_autoshare_for_twitter_meta( $post_id, TWEET_ACCOUNTS_KEY ) ) {
 		$tweet_accounts = get_autoshare_for_twitter_meta( $post_id, TWEET_ACCOUNTS_KEY );
 	} else {
@@ -143,15 +148,15 @@ function get_tweet_accounts( $post_id ) {
 	}
 
 	if ( ! is_array( $tweet_accounts ) ) {
-		$tweet_accounts = [];
+		$tweet_accounts = array();
 	}
 
 	/**
 	 * Filters tweet enabled Twitter accounts for the post.
 	 *
-	 * @param array  Tweet enabled Twitter accounts for the post.
-	 * @param string Post type.
-	 * @param int    The current post ID.
+	 * @param string[]     $tweet_accounts Tweet enabled Twitter accounts for the post.
+	 * @param string|false $post_type Post type.
+	 * @param int          $post_id   The current post ID.
 	 */
 	return apply_filters( 'autoshare_for_twitter_tweet_accounts', $tweet_accounts, get_post_type( $post_id ), $post_id );
 }
@@ -164,20 +169,20 @@ function get_tweet_accounts( $post_id ) {
  * @return mixed
  */
 function get_autoshare_for_twitter_settings( $key = '' ) {
-	$defaults = [
+	$defaults = array(
 		'enable_for'         => 'selected',
 		'post_types'         => get_post_types_supported_by_default(),
 		'enable_default'     => 1,
 		'enable_upload'      => 1,
 		'api_key'            => '',
 		'api_secret'         => '',
-		'autoshare_accounts' => [],
-	];
+		'autoshare_accounts' => array(),
+	);
 
 	$settings = get_option( AT_SETTINGS );
 
 	if ( empty( $settings ) ) {
-		$settings = [];
+		$settings = array();
 	}
 
 	$settings = wp_parse_args( $settings, $defaults );
@@ -199,10 +204,10 @@ function get_autoshare_for_twitter_settings( $key = '' ) {
  * @return bool
  */
 function is_twitter_configured() {
-	$defaults = [
+	$defaults = array(
 		'api_key'    => '',
 		'api_secret' => '',
-	];
+	);
 
 	$settings    = get_autoshare_for_twitter_settings();
 	$credentials = array_intersect_key( $settings, $defaults );
@@ -227,7 +232,8 @@ function compose_tweet_body( WP_Post $post ) {
 	/**
 	 * Allow filtering of post permalink.
 	 *
-	 * @param $permalink
+	 * @param string|false $permalink The post permalink.
+	 * @param WP_Post      $post      The post object.
 	 */
 	$url = apply_filters( 'autoshare_for_twitter_post_url', get_the_permalink( $post->ID ), $post );
 
@@ -280,7 +286,7 @@ function date_from_twitter( $created_at ) {
 /**
  * Format a URL based on the Twitter ID.
  *
- * @param array $tweet_status Tweet status data.
+ * @param array<string, mixed> $tweet_status Tweet status data.
  *
  * @return string
  */
@@ -307,6 +313,8 @@ function already_published( $post_id ) {
 	if ( ! empty( $twitter_status ) ) {
 		return ( 'published' === $twitter_status['status'] ) ? true : false;
 	}
+
+	return false;
 }
 
 /**
@@ -345,7 +353,7 @@ function opted_into_autoshare_for_twitter( $post_id ) {
 /**
  * Get all available post types.
  *
- * @return array
+ * @return string[]
  */
 function get_available_post_types() {
 	return array_keys( get_available_post_types_data() );
@@ -354,15 +362,15 @@ function get_available_post_types() {
 /**
  * Get all available post types data.
  *
- * @return array
+ * @return array<string, string>
  */
 function get_available_post_types_data() {
-	$output     = [];
+	$output     = array();
 	$post_types = get_post_types(
-		[
+		array(
 			'public' => true,
-		],
-		'object'
+		),
+		'objects'
 	);
 
 	unset( $post_types['attachment'] );
@@ -377,27 +385,27 @@ function get_available_post_types_data() {
 /**
  * Get post types that are supported by default.
  *
- * @return array
+ * @return string[]
  */
 function get_post_types_supported_by_default() {
 	/**
 	 * Filters post types supported by default.
 	 *
-	 * @param array Array of post types.
+	 * @param string[] $post_types Array of post types.
 	 *
 	 * @since 1.0.0
 	 */
-	return (array) apply_filters( 'autoshare_for_twitter_default_post_types', [ 'post', 'page' ] );
+	return (array) apply_filters( 'autoshare_for_twitter_default_post_types', array( 'post', 'page' ) );
 }
 
 /**
  * Get post types that are supported by code.
  *
- * @return array
+ * @return string[]
  */
 function get_hardcoded_supported_post_types() {
 	if ( 'all' === get_autoshare_for_twitter_settings( 'enable_for' ) ) {
-		return [];
+		return array();
 	}
 
 	$available_post_types = get_available_post_types();
@@ -415,7 +423,7 @@ function get_hardcoded_supported_post_types() {
 /**
  * Get enabled post types.
  *
- * @return array
+ * @return string[]
  */
 function get_enabled_post_types() {
 	$enable_for = get_autoshare_for_twitter_settings( 'enable_for' );
@@ -444,7 +452,7 @@ function mask_secure_values( $value ) {
 /**
  * Get enabled post types.
  *
- * @return array
+ * @return string[]
  */
 function get_default_autoshare_accounts() {
 	return get_autoshare_for_twitter_settings( 'autoshare_accounts' );
@@ -457,7 +465,7 @@ function get_default_autoshare_accounts() {
  * @return bool
  */
 function is_local() {
-	$is_local_env = in_array( wp_get_environment_type(), [ 'local', 'development' ], true );
+	$is_local_env = in_array( wp_get_environment_type(), array( 'local', 'development' ), true );
 	$is_local_url = strpos( home_url(), '.test' ) || strpos( home_url(), '.local' );
 	$is_local     = $is_local_env || $is_local_url;
 

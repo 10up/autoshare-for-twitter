@@ -7,6 +7,11 @@
 
 namespace TenUp\AutoshareForTwitter\Core\Admin;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use TenUp\AutoshareForTwitter\Utils;
 use TenUp\AutoshareForTwitter\List_Table\Twitter_Accounts_List_Table;
 
@@ -42,9 +47,9 @@ function admin_menu() {
 /**
  * Sanitize and validate user input.
  *
- * @param string $post The user input to sanitize and validate.
+ * @param array<string, mixed> $post The user input to sanitize and validate.
  *
- * @return array The sanitized and validated values.
+ * @return array<string, mixed> The sanitized and validated values.
  */
 function sanitize_settings( $post ) {
 	$options = get_option( AT_SETTINGS );
@@ -88,15 +93,15 @@ function register_settings() {
 		__NAMESPACE__ . '\radio_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name'    => 'enable_for',
-			'choices' => [
+			'choices' => array(
 				'all'      => __( 'All content types', 'autoshare-for-twitter' ),
 				'selected' => __( 'Selected content types only', 'autoshare-for-twitter' ),
-			],
+			),
 			'default' => 'selected',
 			'class'   => 'enable-for',
-		]
+		)
 	);
 
 	add_settings_field(
@@ -105,13 +110,13 @@ function register_settings() {
 		__NAMESPACE__ . '\checkbox_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name'     => 'post_types',
 			'choices'  => Utils\get_available_post_types_data(),
 			'default'  => Utils\get_post_types_supported_by_default(),
 			'disabled' => Utils\get_hardcoded_supported_post_types(),
 			'class'    => 'all' === Utils\get_autoshare_for_twitter_settings( 'enable_for' ) ? 'post-types hidden' : 'post-types',
-		]
+		)
 	);
 
 	add_settings_field(
@@ -120,11 +125,11 @@ function register_settings() {
 		__NAMESPACE__ . '\checkbox_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name'    => 'enable_default',
 			'choices' => __( 'Enable Autopost by default when publishing content', 'autoshare-for-twitter' ),
 			'default' => true,
-		]
+		)
 	);
 
 	add_settings_field(
@@ -133,11 +138,11 @@ function register_settings() {
 		__NAMESPACE__ . '\checkbox_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name'    => 'enable_upload',
 			'choices' => __( 'Always add the featured image to tweets', 'autoshare-for-twitter' ),
 			'default' => true,
-		]
+		)
 	);
 
 	// X account connection table.
@@ -147,9 +152,9 @@ function register_settings() {
 		__NAMESPACE__ . '\twitter_accounts_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-general_section',
-		[
+		array(
 			'name' => 'autoshare_accounts',
-		]
+		)
 	);
 
 	// Register the credential setting section.
@@ -167,11 +172,11 @@ function register_settings() {
 		__NAMESPACE__ . '\text_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-cred_section',
-		[
+		array(
 			'name'        => 'api_key',
 			'class'       => 'large-text',
 			'placeholder' => __( 'paste your API Key here', 'autoshare-for-twitter' ),
-		]
+		)
 	);
 
 	// API Secret.
@@ -181,18 +186,18 @@ function register_settings() {
 		__NAMESPACE__ . '\text_field_cb',
 		'autoshare-for-twitter',
 		'autoshare-cred_section',
-		[
+		array(
 			'name'        => 'api_secret',
 			'class'       => 'large-text',
 			'placeholder' => __( 'paste your API Key Secret here', 'autoshare-for-twitter' ),
-		]
+		)
 	);
 }
 
 /**
  * Helper for outputting a text field.
  *
- * @param array $args The field arguments.
+ * @param array<string, mixed> $args The field arguments.
  *
  * @return void
  */
@@ -216,7 +221,7 @@ function text_field_cb( $args ) {
 /**
  * Helper for outputting a radio field.
  *
- * @param array $args The field arguments.
+ * @param array<string, mixed> $args The field arguments.
  *
  * @return void
  */
@@ -245,7 +250,7 @@ function radio_field_cb( $args ) {
 /**
  * Helper for outputting a checkbox field.
  *
- * @param array $args The field arguments.
+ * @param array<string, mixed> $args The field arguments.
  *
  * @return void
  */
@@ -295,7 +300,7 @@ function checkbox_field_cb( $args ) {
 /**
  * Helper for outputting a X account list table.
  *
- * @param array $args The field arguments.
+ * @param array<string, mixed> $args The field arguments.
  *
  * @return void
  */
@@ -447,12 +452,12 @@ function options_page() {
 /**
  * Plugin action links for AT.
  *
- * @param array $links Current action links.
+ * @param array<int|string, string> $links Current action links.
  *
- * @return array
+ * @return array<int|string, string>
  */
 function action_links( $links ) {
-	$new_links = [];
+	$new_links = array();
 	if ( Utils\is_twitter_configured() ) {
 		$new_links['settings'] = sprintf(
 			/* translators: %s is the plugin setting page URL */

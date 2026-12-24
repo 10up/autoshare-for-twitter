@@ -7,6 +7,11 @@
 
 namespace TenUp\AutoshareForTwitter\List_Table;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
 
 if ( ! class_exists( '\\WP_List_Table' ) ) {
@@ -39,7 +44,7 @@ class Twitter_Accounts_List_Table extends \WP_List_Table {
 	/**
 	 * Gets the list of columns.
 	 *
-	 * @return array
+	 * @return array<string, string>
 	 */
 	public function get_columns() {
 		return array(
@@ -51,6 +56,8 @@ class Twitter_Accounts_List_Table extends \WP_List_Table {
 
 	/**
 	 * Prepares the list of items for displaying.
+	 *
+	 * @return void
 	 */
 	public function prepare_items() {
 		$columns               = $this->get_columns();
@@ -65,7 +72,8 @@ class Twitter_Accounts_List_Table extends \WP_List_Table {
 	/**
 	 * Handles the account column output.
 	 *
-	 * @param array $item The current Twitter account item.
+	 * @param array<string, mixed> $item The current Twitter account item.
+	 * @return void
 	 */
 	public function column_account( $item ) {
 		printf(
@@ -80,7 +88,8 @@ class Twitter_Accounts_List_Table extends \WP_List_Table {
 	/**
 	 * Handles the "Autoshare by default" column output.
 	 *
-	 * @param array $item The current Twitter account item.
+	 * @param array<string, mixed> $item The current Twitter account item.
+	 * @return void
 	 */
 	public function column_autoshare_accounts( $item ) {
 		$settings_key = 'autoshare-for-twitter';
@@ -100,7 +109,8 @@ class Twitter_Accounts_List_Table extends \WP_List_Table {
 	/**
 	 * Handles the action column output.
 	 *
-	 * @param array $item The current Twitter account item.
+	 * @param array<string, mixed> $item The current Twitter account item.
+	 * @return void
 	 */
 	public function column_action( $item ) {
 		$disconnect_url = wp_nonce_url( add_query_arg( 'account_id', $item['id'], admin_url( 'admin-post.php?action=autoshare_twitter_disconnect_action' ) ), 'autoshare_twitter_disconnect_action', 'autoshare_twitter_disconnect_nonce' );
@@ -114,8 +124,9 @@ class Twitter_Accounts_List_Table extends \WP_List_Table {
 	/**
 	 * Handles the default column output.
 	 *
-	 * @param array  $item        The current Twitter account item.
-	 * @param string $column_name The current column name.
+	 * @param array<string, mixed> $item        The current Twitter account item.
+	 * @param string               $column_name The current column name.
+	 * @return string
 	 */
 	public function column_default( $item, $column_name ) {
 		return $item[ $column_name ] ?? '';
@@ -125,6 +136,8 @@ class Twitter_Accounts_List_Table extends \WP_List_Table {
 	 * The HTML to display when there are no connected accounts.
 	 *
 	 * @see WP_List_Table::no_items()
+	 *
+	 * @return void
 	 */
 	public function no_items() {
 		?>

@@ -20,7 +20,8 @@ CREDITS.md
 LICENSE.md
 package-lock.json
 package.json
-phpcs.xml
+phpcs.xml.dist
+phpstan.neon.dist
 eslint.config.mjs
 phpunit.xml.dist
 README.md

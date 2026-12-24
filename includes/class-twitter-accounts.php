@@ -40,6 +40,8 @@ class Twitter_Accounts {
 
 	/**
 	 * Inintialize the class and register the actions needed.
+	 *
+	 * @return void
 	 */
 	public function init() {
 		add_action( 'admin_notices', array( $this, 'twitter_connection_notices' ) );
@@ -50,6 +52,8 @@ class Twitter_Accounts {
 
 	/**
 	 * Authorize the user with Twitter.
+	 *
+	 * @return void
 	 */
 	public function twitter_authorize() {
 		// Check if the user has the correct permissions.
@@ -106,6 +110,8 @@ class Twitter_Accounts {
 	 * Callback for Twitter authorization process.
 	 *
 	 * @throws \Exception If the request token is not valid.
+	 *
+	 * @return void
 	 */
 	public function authoshare_authorize_user_callback() {
 		// Check if the user has the correct permissions.
@@ -125,7 +131,7 @@ class Twitter_Accounts {
 			$oauth_token_secret = isset( $_COOKIE['autoshare_oauth_token_secret'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['autoshare_oauth_token_secret'] ) ) : '';
 
 			// Check if the request token is valid.
-			if ( ! isset( $_REQUEST['oauth_token'] ) || sanitize_text_field( wp_unslash( $_REQUEST['oauth_token'] ) !== $oauth_token ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( ! isset( $_REQUEST['oauth_token'] ) || sanitize_text_field( wp_unslash( $_REQUEST['oauth_token'] ) ) !== $oauth_token ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				wp_die( 'Something went wrong. Please try again.' );
 			}
 
@@ -134,7 +140,7 @@ class Twitter_Accounts {
 			$access_token   = $this->twitter_api->get_access_token( $oauth_token, $oauth_token_secret, $oauth_verifier );
 
 			if ( ! $access_token || ! isset( $access_token['oauth_token'] ) || ! isset( $access_token['oauth_token_secret'] ) ) {
-				throw new \Exception( 'autoshare_twitter_authorize_error', __( 'Something went wrong while fetching the access token. Please try again', 'autoshare-for-twitter' ) );
+				throw new \Exception( __( 'Something went wrong while fetching the access token. Please try again', 'autoshare-for-twitter' ) );
 			}
 
 			// Remove temporary credentials from cookies.
@@ -150,7 +156,7 @@ class Twitter_Accounts {
 
 			// Save account details.
 			$this->save_twitter_account( $account );
-			$this->set_connection_notice( 'success', __( 'X/Twitter account authenticated successfully' ) );
+			$this->set_connection_notice( 'success', __( 'X/Twitter account authenticated successfully', 'autoshare-for-twitter' ) );
 		} catch ( \Exception $e ) {
 			$error_message = $e->getMessage();
 			$this->set_connection_notice( 'error', $error_message );
@@ -163,6 +169,8 @@ class Twitter_Accounts {
 
 	/**
 	 * Disconnect X account.
+	 *
+	 * @return void
 	 */
 	public function twitter_disconnect() {
 		// Check if the user has the correct permissions.
@@ -187,7 +195,7 @@ class Twitter_Accounts {
 			// Delete account details.
 			$this->delete_twitter_account( $account_id );
 
-			$this->set_connection_notice( 'success', __( 'Twitter account disconnected successfully' ) );
+			$this->set_connection_notice( 'success', __( 'Twitter account disconnected successfully', 'autoshare-for-twitter' ) );
 		} catch ( \Exception $e ) {
 			$this->set_connection_notice( 'error', __( 'Something went wrong. Please try again.', 'autoshare-for-twitter' ) );
 		}
@@ -222,6 +230,7 @@ class Twitter_Accounts {
 	 *
 	 * @param string $type    Notice type.
 	 * @param string $message Notice message.
+	 * @return void
 	 */
 	public function set_connection_notice( $type, $message ) {
 		set_transient(
@@ -236,6 +245,8 @@ class Twitter_Accounts {
 
 	/**
 	 * Get connection notice.
+	 *
+	 * @return array<string, string>|false
 	 */
 	public function get_connection_notice() {
 		$notice = get_transient( 'autoshare_for_twitter_connection_notice' );
@@ -247,7 +258,7 @@ class Twitter_Accounts {
 	/**
 	 * Save connected Twitter account details.
 	 *
-	 * @param array $account Twitter Account Data.
+	 * @param array<string, mixed> $account Twitter Account Data.
 	 * @return void
 	 */
 	public function save_twitter_account( $account ) {
@@ -276,7 +287,7 @@ class Twitter_Accounts {
 	 *
 	 * @param bool $info_only Whether to return only the account info.
 	 *
-	 * @return array
+	 * @return array<int|string, array<string, mixed>>
 	 */
 	public function get_twitter_accounts( $info_only = false ) {
 		$accounts = get_option( $this->twitter_accounts_key, array() );
@@ -313,7 +324,7 @@ class Twitter_Accounts {
 	 * Get connected Twitter account details.
 	 *
 	 * @param string $id Twitter Account ID.
-	 * @return array
+	 * @return array<string, mixed>
 	 */
 	public function get_twitter_account( $id ) {
 		$accounts = $this->get_twitter_accounts();

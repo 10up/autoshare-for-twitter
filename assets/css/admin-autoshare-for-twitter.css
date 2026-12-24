@@ -1,3 +1,6 @@
+/* The metabox and dashboard widget IDs are set in PHP. */
+/* stylelint-disable selector-id-pattern */
+
 #autoshare_for_twitter_metabox p::before {
 	display: inline-block;
 	margin-left: -1px;
@@ -10,7 +13,7 @@
 #autoshare_for_twitter_metabox pre {
 	font-size: 11px;
 	white-space: normal;
-	margin: 0px;
+	margin: 0;
 }
 
 .autoshare-for-twitter-toggle-control {
@@ -25,7 +28,7 @@
 	margin-top: 0.5rem;
 }
 
-.autoshare-for-twitter-post-status .autoshare-for-twitter-log{
+.autoshare-for-twitter-post-status .autoshare-for-twitter-log {
 	font-style: italic;
 }
 
@@ -50,6 +53,7 @@
 }
 
 @keyframes fadeIn {
+
 	from {
 		opacity: 0;
 		color: #72777c;
@@ -60,8 +64,8 @@ a#autoshare-for-twitter-edit {
 	color: #0073aa;
 	text-decoration: underline;
 	transition-property: border, background, color;
-	transition-duration: .05s;
-	transition-timing-function: ease-in-out
+	transition-duration: 0.05s;
+	transition-timing-function: ease-in-out;
 }
 
 #autoshare-for-twitter-override-body {
@@ -70,18 +74,19 @@ a#autoshare-for-twitter-edit {
 
 textarea#autoshare-for-twitter-text {
 	margin: 4px 0 0;
-	width: 100%
+	width: 100%;
 }
+
 span#autoshare-for-twitter-counter-wrap {
 	font-family: Consolas, Monaco, monospace;
 }
 
 span.near-limit {
-	color: darkorange;
+	color: #ff8c00;
 }
 
 span.over-limit {
-	color: red;
+	color: #f00;
 }
 
 /* Styling for post columns */
@@ -99,33 +104,33 @@ span.over-limit {
 }
 
 .autoshare-for-twitter-status-logo::before {
-	background-image: url('../images/x_default.svg');
+	background-image: url(../images/x_default.svg);
 	background-repeat: no-repeat;
 	background-size: 24px 24px;
-	content: ' ';
+	content: " ";
 	display: block;
 	height: 24px;
 	width: 24px;
 }
 
 tbody .autoshare-for-twitter-status-logo--published::before {
-	background-image: url('../images/x_tweeted.svg');
+	background-image: url(../images/x_tweeted.svg);
 }
 
 tbody .autoshare-for-twitter-status-logo--error::before {
-	background-image: url('../images/x_failed.svg');
+	background-image: url(../images/x_failed.svg);
 }
 
 tbody .autoshare-for-twitter-status-logo--enabled::before {
-	background-image: url('../images/x_enabled.svg');
+	background-image: url(../images/x_enabled.svg);
 }
 
 tbody .autoshare-for-twitter-status-logo--disabled::before {
-	background-image: url('../images/x_disabled.svg');
+	background-image: url(../images/x_disabled.svg);
 }
 
 .autoshare-for-twitter-pre-publish-panel svg.components-panel__icon,
-.autoshare-for-twitter-editor-panel svg.components-panel__icon{
+.autoshare-for-twitter-editor-panel svg.components-panel__icon {
 	width: 24px;
 	height: 24px;
 }
@@ -144,10 +149,10 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 
 
 #autoshare_for_twitter_metabox .autoshare-for-twitter-status-icon::before {
-	background-image: url('../images/x_default.svg');
+	background-image: url(../images/x_default.svg);
 	background-repeat: no-repeat;
 	background-size: 24px 24px;
-	content: ' ';
+	content: " ";
 	display: inline-block;
 	height: 24px;
 	width: 24px;
@@ -156,19 +161,19 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 }
 
 #autoshare_for_twitter_metabox .autoshare-for-twitter-status-icon--published::before {
-	background-image: url('../images/x_tweeted.svg');
+	background-image: url(../images/x_tweeted.svg);
 }
 
 #autoshare_for_twitter_metabox .autoshare-for-twitter-status-icon--error::before {
-	background-image: url('../images/x_failed.svg');
+	background-image: url(../images/x_failed.svg);
 }
 
 #autoshare_for_twitter_metabox .autoshare-for-twitter-status-icon--enabled::before {
-	background-image: url('../images/x_enabled.svg');
+	background-image: url(../images/x_enabled.svg);
 }
 
 #autoshare_for_twitter_metabox .autoshare-for-twitter-status-icon--disabled::before {
-	background-image: url('../images/x_disabled.svg');
+	background-image: url(../images/x_disabled.svg);
 }
 
 #autoshare_for_twitter_metabox .autoshare-for-twitter-status-log-data {
@@ -180,12 +185,12 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 	margin-bottom: 8px;
 }
 
-#autoshare_for_twitter_metabox .tweet-now-button{
+#autoshare_for_twitter_metabox .tweet-now-button {
 	text-decoration: none;
-	padding: 5px 12px 5px 0px;
-	font-weight: bold;
+	padding: 5px 12px 5px 0;
+	font-weight: 700;
 	box-shadow: none;
-	outline: 0px;
+	outline: 0;
 	background-color: #fff;
 }
 
@@ -203,7 +208,7 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 }
 
 #autoshare_for_twitter_metabox p#autoshare-for-twitter-error-message {
-	color: red;
+	color: #f00;
 }
 
 #autoshare_for_twitter_metabox .autoshare-for-twitter-tweet-now-wrapper span.spinner {
@@ -219,7 +224,7 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 }
 
 .autoshare-settings .twitter-account-profile-image {
-	float:left;
+	float: left;
 	margin-right: 10px;
 	border-radius: 50%;
 	max-width: 48px;
@@ -251,7 +256,7 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 	padding-right: 8px;
 }
 
-#autoshare_for_twitter_metabox .twitter-account-wrapper input.autoshare-for-twitter-account-checkbox{
+#autoshare_for_twitter_metabox .twitter-account-wrapper input.autoshare-for-twitter-account-checkbox {
 	margin-left: auto;
 }
 
@@ -268,11 +273,11 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 
 #autopost_for_x_rate_monitor_dashboard_widget .inside {
 	padding: 0;
-	margin-top: 0px;
+	margin-top: 0;
 }
 
 .autoshare-for-twitter-no-accounts {
-	padding: 0px 12px 12px 12px;
+	padding: 0 12px 12px 12px;
 }
 
 .autoshare-for-twitter-rate-monitor__users {
@@ -293,7 +298,7 @@ tbody .autoshare-for-twitter-status-logo--disabled::before {
 }
 
 #autopost_for_x_rate_monitor_dashboard_widget .autoshare-for-twitter-rate-monitor__user h3 {
-	font-weight: bold;
+	font-weight: 700;
 	margin-bottom: 0;
 	margin-right: 10px;
 }

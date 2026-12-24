@@ -8,6 +8,11 @@
 
 namespace TenUp\AutoshareForTwitter\Admin\Assets;
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use TenUp\AutoshareForTwitter\Core\Twitter_Accounts;
 
 use function TenUp\AutoshareForTwitter\Utils\get_autoshare_for_twitter_meta;
@@ -33,6 +38,8 @@ const SCRIPT_HANDLE = 'autoshare_for_twitter';
  * Adds WP hook callbacks.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function add_hook_callbacks() {
 	add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\enqueue_shared_assets' );
@@ -45,19 +52,21 @@ function add_hook_callbacks() {
  * Enqueues assets shared by WP5.0 and classic editors.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function enqueue_shared_assets() {
 	wp_enqueue_style(
 		'admin_autoshare_for_twitter',
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/css/admin-autoshare-for-twitter.css',
-		[],
+		array(),
 		AUTOSHARE_FOR_TWITTER_VERSION
 	);
 
 	wp_enqueue_script(
 		'admin_autoshare_for_twitter',
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/js/admin-autoshare-for-twitter.js',
-		[ 'jquery' ],
+		array( 'jquery' ),
 		AUTOSHARE_FOR_TWITTER_VERSION,
 		true
 	);
@@ -67,6 +76,8 @@ function enqueue_shared_assets() {
  * Enqueues assets shared by WP5.0 and classic editors.
  *
  * @since 1.0.2
+ *
+ * @return void
  */
 function enqueue_settings_assets() {
 	$current_screen = get_current_screen();
@@ -78,14 +89,14 @@ function enqueue_settings_assets() {
 	wp_enqueue_style(
 		'admin_autoshare_for_twitter_settings',
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/css/admin-autoshare-for-twitter-settings.css',
-		[],
+		array(),
 		AUTOSHARE_FOR_TWITTER_VERSION
 	);
 
 	wp_enqueue_script(
 		'admin_autoshare_for_twitter_settings',
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/js/admin-autoshare-for-twitter-settings.js',
-		[],
+		array(),
 		AUTOSHARE_FOR_TWITTER_VERSION,
 		true
 	);
@@ -96,9 +107,10 @@ function enqueue_settings_assets() {
  *
  * @since 1.0.0
  * @param string $hook The current admin page.
+ * @return void
  */
 function maybe_enqueue_classic_editor_assets( $hook ) {
-	if ( ! in_array( $hook, [ 'post-new.php', 'post.php' ], true ) ) {
+	if ( ! in_array( $hook, array( 'post-new.php', 'post.php' ), true ) ) {
 		return;
 	}
 
@@ -115,7 +127,7 @@ function maybe_enqueue_classic_editor_assets( $hook ) {
 	wp_enqueue_script(
 		$handle,
 		trailingslashit( AUTOSHARE_FOR_TWITTER_URL ) . 'assets/js/admin-autoshare-for-twitter-classic-editor.js',
-		[ 'jquery', 'wp-api-fetch' ],
+		array( 'jquery', 'wp-api-fetch' ),
 		AUTOSHARE_FOR_TWITTER_VERSION,
 		true
 	);
@@ -127,6 +139,8 @@ function maybe_enqueue_classic_editor_assets( $hook ) {
  * Enqueues block editor assets.
  *
  * @since 1.0.0
+ *
+ * @return void
  */
 function enqueue_editor_assets() {
 	if ( ! opted_into_autoshare_for_twitter( get_the_ID() ) ) {
@@ -156,7 +170,7 @@ function enqueue_editor_assets() {
 		),
 	);
 	if ( file_exists( $asset_file ) ) {
-		$asset_data = require $asset_file;
+		$asset_data = require $asset_file; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- The build's asset file, checked above.
 	}
 
 	wp_enqueue_script(
@@ -175,6 +189,7 @@ function enqueue_editor_assets() {
  *
  * @since 1.0.0
  * @param string $handle Handle of the JS script intended to consume the data.
+ * @return void
  */
 function localize_data( $handle = SCRIPT_HANDLE ) {
 	$post_id = intval( get_the_ID() );
@@ -190,7 +205,7 @@ function localize_data( $handle = SCRIPT_HANDLE ) {
 	$tweet_accounts = get_tweet_accounts( $post_id );
 	$tweet_body     = trim( get_autoshare_for_twitter_meta( $post_id, TWEET_BODY_KEY ) );
 
-	$localization = [
+	$localization = array(
 		'enabled'            => autoshare_enabled( $post_id ),
 		'enableAutoshareKey' => ENABLE_AUTOSHARE_FOR_TWITTER_KEY,
 		'errorText'          => __( 'Error', 'autoshare-for-twitter' ),
@@ -207,10 +222,10 @@ function localize_data( $handle = SCRIPT_HANDLE ) {
 		'connectAccountUrl'  => admin_url( 'options-general.php?page=autoshare-for-twitter' ),
 		'tweetAccounts'      => $tweet_accounts,
 		'tweetAccountsKey'   => TWEET_ACCOUNTS_KEY,
-		'connectedAccounts'  => $accounts ?? [],
+		'connectedAccounts'  => $accounts ?? array(),
 		'isLocalSite'        => is_local(),
 		'twitterURLLength'   => AUTOSHARE_FOR_TWITTER_URL_LENGTH,
-	];
+	);
 
 	wp_localize_script( $handle, 'adminAutoshareForTwitter', $localization );
 }
