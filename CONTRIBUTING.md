@@ -26,6 +26,38 @@ For more on how 10up writes and manages code, check out our [10up Engineering Be
 
 Helping to test an open source project and provide feedback on success or failure of those tests is also a helpful contribution.  You can find details on the Critical Flows and Test Cases in [this project's GitHub Wiki](https://github.com/10up/autoshare-for-twitter/wiki) as well as details on our overall approach to [Critical Flows and Test Cases in our Open Source Best Practices](https://10up.github.io/Open-Source-Best-Practices/testing/#critial-flows).  Submitting the results of testing via our Critical Flows as a comment on a Pull Request of a specific feature or as an Issue when testing the entire project is the best approach for providing testing results.
 
+#### Testing Autopost without an X API plan
+
+The [E2E helper plugin](tests/e2e-plugins/autoshare-for-twitter-e2e-helpers/autoshare-for-twitter-e2e-helpers.php)
+is already included in the local WordPress environments. It returns a dummy media ID for uploads,
+a dummy post ID for status updates and success for account disconnection. It intercepts these
+operations through Autopost's filters because TwitterOAuth uses cURL directly.
+
+Use a disposable local site. The tests replace plugin options and connected accounts, and the
+helper exposes a fixture endpoint for administrators. Do not install it on a public site or enter
+real credentials. It does not emulate the OAuth sign-in flow.
+
+With Docker running, Composer available and the Node version from [.nvmrc](.nvmrc), run these
+commands from the repository root:
+
+```sh
+composer install
+npm ci
+npm run build
+npx playwright install chromium
+npm run wp-env:test start
+npm run test:e2e -- block-editor.spec.ts
+```
+
+The [block editor tests](tests/e2e/specs/editor/block-editor.spec.ts) use
+[`configurePlugin`](tests/e2e/utils/helpers.ts) to seed fake credentials and two accounts.
+They publish local posts with Autopost enabled and disabled and check the resulting editor
+messages. Add `--headed` to the last command to follow the flow in Chromium.
+
+If you see a real authorization prompt, stop and check that the helper is active in the test
+environment with `npm run wp-env:test -- run cli wp plugin list`. Use
+`npm run wp-env:test stop` when finished.
+
 ## Workflow
 
 The develop branch is the development branch which means it contains the next version to be released. `trunk` contains the latest released version as reflected in the WordPress.org plugin repository. Always work on the `develop` branch and open up PRs against `develop`.
